@@ -1,51 +1,7 @@
-/* First-load "denoise" of the title: it resolves out of noise in 7 discrete
-   sampling steps. Every rule is scoped to classes that js/intro.js adds and
-   removes itself, so without JS (or after the run) nothing here applies. */
-
-/* start state, held while fonts settle (max ~150 ms). Blur is a text-shadow
-   on transparent glyphs so the grain layer above it stays crisp. */
-.di-pre #dream-title { opacity: .2; color: transparent; text-shadow: 0 0 18px #F0A043; }
-.di-pre #dream-title, .di-run #dream-title { position: relative; }
-.di-pre .di-item, .di-run .di-item { opacity: 0; }
-
-.di-run #dream-title { animation: di-sample 620ms both; }
-@keyframes di-sample {
-  0%   { opacity: .2;  color: transparent; text-shadow: 0 0 18px #F0A043; transform: translateX(-2px) scaleX(1.03);   animation-timing-function: step-end; }
-  14%  { opacity: .45; color: transparent; text-shadow: 0 0 11px #F2AD5C; transform: translateX(1.5px) scaleX(.985); animation-timing-function: step-end; }
-  28%  { opacity: .65; color: transparent; text-shadow: 0 0 6px #F4BF7E;  transform: translateX(-1px) scaleX(1.012); animation-timing-function: step-end; }
-  43%  { opacity: .8;  color: rgba(242,207,159,.35); text-shadow: 0 0 3px #F2CF9F; transform: translateX(.6px) scaleX(.995); animation-timing-function: step-end; }
-  57%  { opacity: .9;  color: rgba(240,221,191,.7);  text-shadow: 0 0 1.5px #F0DDBF; transform: translateX(-.3px) scaleX(1.004); animation-timing-function: step-end; }
-  71%  { opacity: .97; color: #F1E8D8; text-shadow: 0 0 .6px #F1E8D8; transform: none; animation-timing-function: step-end; }
-  86%  { opacity: 1; transform: none; animation-timing-function: step-end; }
-  100% { opacity: 1; transform: none; }
+/* The noise canvas js/intro.js lays over the hero video on first load. It exists
+   only while the reveal runs, so without JS (or after it) nothing here applies.
+   The labels (z-index 2) stay above it. */
+.di-noise {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
+  display: block; pointer-events: none; transition: opacity .28s ease-out;
 }
-
-/* grain: sparse specks clipped to the glyphs, re-sampled each step, fading out */
-.di-pre #dream-title::after, .di-run #dream-title::after {
-  content: attr(data-di); position: absolute; inset: 0; padding: inherit;
-  font: inherit; letter-spacing: inherit; text-align: inherit; white-space: inherit;
-  color: transparent; text-shadow: none; pointer-events: none;
-  background-image: var(--di-noise); background-size: 160px 160px; image-rendering: pixelated;
-  -webkit-background-clip: text; background-clip: text;
-  opacity: .9;
-}
-.di-run #dream-title::after { animation: di-grain 620ms both; }
-@keyframes di-grain {
-  0%   { opacity: .9;  background-position: 0 0;       animation-timing-function: step-end; }
-  14%  { opacity: 1;   background-position: 37px 61px;  animation-timing-function: step-end; }
-  28%  { opacity: .85; background-position: 71px 13px;  animation-timing-function: step-end; }
-  43%  { opacity: .6;  background-position: 19px 83px;  animation-timing-function: step-end; }
-  57%  { opacity: .35; background-position: 53px 29px;  animation-timing-function: step-end; }
-  71%  { opacity: .15; background-position: 89px 47px;  animation-timing-function: step-end; }
-  86%  { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-/* rest of the hero: quick stepped settle, staggered by the script */
-.di-run .di-item { animation: di-item 240ms both; animation-delay: var(--di-d, 0ms); }
-@keyframes di-item {
-  0%   { opacity: 0;   filter: blur(3px); animation-timing-function: steps(3, end); }
-  100% { opacity: 1;   filter: none; }
-}
-.di-run .di-item.di-media { animation-name: di-fade; animation-timing-function: steps(4, end); }
-@keyframes di-fade { 0% { opacity: 0; } 100% { opacity: 1; } }

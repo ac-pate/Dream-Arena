@@ -56,26 +56,28 @@ the `<p class="btns">` row in index.html, after "Report (PDF)":
 ```html
 <a class="btn" href="https://github.com/ac-pate/REPO" target="_blank" rel="noopener">Code</a>
 ```
-and add the same URL to the Links list in the Cite section. The "More work" button carries `data-todo="more-work-url"`
-until its target is confirmed.
+and add the same URL to the Links list in the Cite section. The last button, "Another project: CADENCE", links to
+https://ac-pate.github.io/CADENCE-corner-selection/.
 
-## Title intro
+## Hero reveal
 
-`js/intro.js` and `css/intro.css` animate the title (`#dream-title` inside `#dream-hero`) on first load. The page is
-complete without them.
+On first load `js/intro.js` lays one small canvas (`.di-noise`, styled in `css/intro.css`) over the hero video and
+resolves it from noise to the poster in 12 steps of 150 ms, like a diffusion sample (noise falls, grain gets finer),
+then fades the canvas out and removes it. The title and everything else are static. The page is complete without
+the script; it is skipped for reduced motion, a hidden tab or a hero out of view.
 
 ## Where the media came from
 
 - Closed-loop and failure clips: `results/final/closed_loop_30/`, `videos/showcase/` (re-encoded, dream row over real
   row, burned-in captions cropped off). The "real" rows are the recordings after the Cosmos tokenizer's encode and
   decode, as in the report.
-- Playback speed: the hero (`hero-dream-912`, from `closed_loop_30/eid912.mp4`), the four "Where it breaks" clips, the
-  wrong-square clip, nine squares, six settings and the 120 s dream are shown at 2x (`setpts=0.5*PTS`, 15 fps source
+- Playback speed: the hero (`hero-dream-912`, from `closed_loop_30/eid912.mp4`), the four "Where it breaks" clips,
+  nine squares and six settings are shown at 2x (`setpts=0.5*PTS`, 15 fps source
   written at 30 fps so no frame is dropped) and marked "2×" on the page. `real-vs-dream-1263`, the learning-to-dream
   clips, v0, VLA-JEPA and the capstone video play at real speed. All clips are H.264 yuv420p, CRF 25, `+faststart`, no audio;
   stacked clips are `crop=804:176:0:18` (dream) over `crop=804:176:0:214` (real) with a 4 px gap.
 - Learning to dream: `extras/data/v1_trainer_rollouts/` (first episode of each), v0: `results/odin_v0/videos/step_172000_rollout.mp4`.
-- Nine squares: `results/step_68000/nine_square/`; long dream: `videos/showcase/08_...`; six settings:
+- Nine squares: `results/step_68000/nine_square/`; six settings:
   `results/final/{closed_loop_30,ablate_*}/eid1205.mp4`; VLA-JEPA test: `results/odin_minimal/runs/vlajepa_pretrained_dream/`.
 - Real robot vs dream (`real-vs-dream-1263.mp4`): `results/final/closed_loop_30/eid1263.mp4`, a held-out start, so
   its reference row is X-VLA's own run on the real robot. Real row (left) and dream row (right), each as the overhead

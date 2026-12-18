@@ -45,8 +45,7 @@
 <!-- ======================================================= TOP -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div id="dream-hero">
-    <h1 id="dream-title">Dream Arena</h1>
+    <h1>Dream Arena</h1>
     <p class="subtitle">Evaluating a robot VLA policy inside a small video world model trained from scratch</p>
     <p class="byline">
       <span class="name">Achal Patel</span><br>
@@ -56,7 +55,7 @@
       <a class="btn" href="assets/Dream_Arena_Report.pdf" target="_blank" rel="noopener">Report (PDF)</a>
       <a class="btn" href="https://the-mimic-robotics.github.io/" target="_blank" rel="noopener">Mimic capstone</a>
       <a class="btn" href="#cite">BibTeX</a>
-      <a class="btn" href="https://achalpatel.xyz/" target="_blank" rel="noopener" data-todo="more-work-url">More work</a>
+      <a class="btn" href="https://ac-pate.github.io/CADENCE-corner-selection/" target="_blank" rel="noopener">Another project: CADENCE</a>
     </p>
 
     <figure class="clip hero-media">
@@ -68,7 +67,6 @@
       <div class="views"><span>Overhead</span><span>Left wrist</span><span>Right wrist</span><span></span></div>
       <figcaption>Every frame here is generated. X-VLA sees only these dreamed frames, and its actions drive the world model, which draws what happens next. It picks up the red X, hands it to the other arm and places it on the bottom-left square. No robot was switched on. Shown at 2&times; speed.</figcaption>
     </figure>
-    </div>
 
     <div class="prose intro">
       <p>Mimic is a low-cost bimanual mobile robot I built for my capstone, and for the demo it played tic-tac-toe. My plan for this course was a live demo of a new policy on it, but within a day of starting, the robot's onboard computer burned out its CPU. Testing policies on the real robot had been the gruelling part of the capstone anyway, so I tried an idea I had been curious about since then and let a world model learned from the robot's own recordings act as the simulator. A small video world model, written from scratch, stands in for the cameras while <span class="c-policy">X-VLA</span>, a policy trained on Mimic during the capstone, acts inside it.</p>
@@ -165,14 +163,8 @@
     <h2>Results</h2>
 
     <h3 class="first">Replay</h3>
-    <div class="side side-narrow">
-      <div class="prose">
-        <p>Given four real frames and the recorded actions, the model dreams 20 seconds to compare with what really happened. On recordings it never saw, the joint state is still within 0.026 of the real one after 20 seconds, against 0.75 for repeating the last frame. The overhead view is the exception, because the <span class="c-heldout">held-out</span> recordings were made in a slightly different-looking setup and the dream redraws the far edge of the table the way it looks in the training data.</p>
-      </div>
-      <figure class="fig fig-static">
-        <img src="assets/img/topshift.webp" width="1138" height="435" loading="lazy" decoding="async" data-zoom alt="Real and dreamed overhead views of a held-out recording after one second; the far table edge is redrawn in the dream.">
-        <figcaption><span class="c-real">Real</span> and <span class="c-dream">dreamed</span> overhead view of a held-out recording after one second.</figcaption>
-      </figure>
+    <div class="prose">
+      <p>Given four real frames and the recorded actions, the model dreams 20 seconds to compare with what really happened. On recordings it never saw, the joint state is still within 0.026 of the real one after 20 seconds, against 0.75 for repeating the last frame. The overhead view is the exception, because the <span class="c-heldout">held-out</span> recordings were made in a slightly different-looking setup and the dream redraws the far edge of the table the way it looks in the training data.</p>
     </div>
 
     <figure class="fig" id="fig-replay" data-fig="replay" data-full="assets/img/replay.png">
@@ -310,8 +302,8 @@
       </figure>
     </div>
 
-    <div class="gal" style="grid-template-columns: minmax(0, 2.719fr) minmax(0, 4.568fr)">
-      <figure class="clip narrow">
+    <div class="gal" style="grid-template-columns: minmax(0, 2.719fr) minmax(0, 2.258fr)">
+      <figure class="clip">
         <h3>Same start, six settings</h3>
         <div class="clip-media">
           <video data-autoplay muted loop playsinline preload="none" src="assets/video/same-start-1205-six-settings.mp4" data-poster="assets/video/same-start-1205-six-settings.jpg" width="968" height="356" aria-label="The same start dreamed under six settings, at double speed"></video>
@@ -320,28 +312,13 @@
         <figcaption>One start under the reference setting and five ablations, at 2&times; speed. X-VLA samples its actions without a fixed seed, so the dreams drift apart.</figcaption>
       </figure>
       <figure class="clip">
-        <h3>Two minutes in the dream</h3>
+        <h3>A second policy in the loop</h3>
         <div class="clip-media">
-          <video data-autoplay muted loop playsinline preload="none" src="assets/video/long-120s-1263-2x.mp4" data-poster="assets/video/long-120s-1263-2x.jpg" width="804" height="176" aria-label="A 120 second closed-loop dream shown at double speed"></video>
-          <span class="chip dream top">Dream</span>
-          <span class="chip speed">2&times;</span>
+          <video data-autoplay muted loop playsinline preload="none" src="assets/video/vlajepa-test-1266.mp4" data-poster="assets/video/vlajepa-test-1266.jpg" width="804" height="356" aria-label="A first look at VLA-JEPA acting in the dream"></video>
+          <span class="chip dream top">Dream, VLA-JEPA</span>
+          <span class="chip heldout row2">Recorded</span>
         </div>
-        <figcaption>A 120-second dream with the world model at 68k steps, at 2&times; speed. The overhead view stays readable long after the arms stop moving, which is why the main tests use 60-second dreams.</figcaption>
-      </figure>
-    </div>
-
-    <div class="gal" style="grid-template-columns: minmax(0, 2.966fr) minmax(0, 1.295fr)">
-      <figure class="fig" data-fig="ex_breaks">
-        <h3>When a dream breaks and when the policy stops</h3>
-        <div class="fig-stage">
-          <noscript><img src="assets/img/ex_breaks.png" alt="Percentage of dreams in which each camera view is still usable over time, and percentage in which the arms are still moving with purpose."></noscript>
-        </div>
-        <figcaption>Each curve is the percentage of the 150 dreams still going at each moment, counting in A the dreams whose camera view is still usable and in B the dreams whose arms are still moving with purpose. The overhead view almost never breaks and the right wrist is the view that does, while the policy usually stops (median 19 seconds) long before the overhead view would let it down.</figcaption>
-      </figure>
-      <figure class="fig fig-static narrow">
-        <h3>When a dreamed input costs the policy</h3>
-        <img src="assets/img/extra-viewswap-over-time.webp" width="1035" height="799" loading="lazy" decoding="async" data-zoom alt="Extra X-VLA action error by time into the replay when one input is dreamed.">
-        <figcaption>The view-swap test by time into the replay, over the 34 held-out recordings. After two seconds the left wrist leads the cost.</figcaption>
+        <figcaption>Work I have started: VLA-JEPA, the policy this project first set out to train, in the same dream. Its action head has not seen Mimic data yet, so this is only a first look.</figcaption>
       </figure>
     </div>
 
@@ -364,25 +341,18 @@
       </figure>
     </div>
 
-    <div class="gal" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
-      <figure class="clip">
-        <h3>A second policy in the loop</h3>
-        <div class="clip-media">
-          <video data-autoplay muted loop playsinline preload="none" src="assets/video/vlajepa-test-1266.mp4" data-poster="assets/video/vlajepa-test-1266.jpg" width="804" height="356" aria-label="VLA-JEPA plumbing test in the dream"></video>
-          <span class="chip dream top">Dream, VLA-JEPA</span>
-          <span class="chip heldout row2">Recorded</span>
+    <div class="gal" style="grid-template-columns: minmax(0, 2.966fr) minmax(0, 1.295fr)">
+      <figure class="fig" data-fig="ex_breaks">
+        <h3>When a dream breaks and when the policy stops</h3>
+        <div class="fig-stage">
+          <noscript><img src="assets/img/ex_breaks.png" alt="Percentage of dreams in which each camera view is still usable over time, and percentage in which the arms are still moving with purpose."></noscript>
         </div>
-        <figcaption>VLA-JEPA, the policy this project first set out to train, in the same dream for 6.4 seconds. Its action head never saw Mimic data, so this only shows that a second policy family runs.</figcaption>
+        <figcaption>Each curve is the percentage of the 150 dreams still going at each moment, counting in A the dreams whose camera view is still usable and in B the dreams whose arms are still moving with purpose. The overhead view almost never breaks and the right wrist is the view that does, while the policy usually stops (median 19 seconds) long before the overhead view would let it down.</figcaption>
       </figure>
-      <figure class="clip">
-        <h3>The wrong square</h3>
-        <div class="clip-media">
-          <video data-autoplay muted loop playsinline preload="none" src="assets/video/cl-wrong-square-1257-ml.mp4" data-poster="assets/video/cl-wrong-square-1257-ml.jpg" width="804" height="356" aria-label="Closed-loop dream 1257, released over the wrong square, at double speed"></video>
-          <span class="chip dream top">Dream</span>
-          <span class="chip heldout row2">Recorded, X-VLA</span>
-          <span class="chip speed">2&times;</span>
-        </div>
-        <figcaption>Pick and handover, then the X is released on the bottom-left square instead of middle left, at 2&times; speed. Even the real policy found the right square hard.</figcaption>
+      <figure class="fig fig-static narrow">
+        <h3>When a dreamed input costs the policy</h3>
+        <img src="assets/img/extra-viewswap-over-time.webp" width="1035" height="799" loading="lazy" decoding="async" data-zoom alt="Extra X-VLA action error by time into the replay when one input is dreamed.">
+        <figcaption>The view-swap test by time into the replay, over the 34 held-out recordings. After two seconds the left wrist leads the cost.</figcaption>
       </figure>
     </div>
   </div>
