@@ -1,0 +1,36 @@
+/* Animated report figures (data, training, replay, stages_viewswap): see js/figures.js.
+   The SVGs are exported by tools/export_charts.py; their text is live text in Source Sans 3. */
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/SourceSans3-Regular.woff") format("woff"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/SourceSans3-Semibold.woff") format("woff"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/SourceSans3-Bold.woff") format("woff"); }
+
+/* reserve each chart's height before its SVG is fetched, so deep links (#training, #failures, ...) land in the
+   right place: the viewBox of assets/figs/<name>.svg (tools/export_charts.py prints them; keep in sync) */
+[data-fig="data"] .fig-stage { aspect-ratio: 504 / 131.1; }
+[data-fig="training"] .fig-stage { aspect-ratio: 504 / 142; }
+[data-fig="replay"] .fig-stage { aspect-ratio: 504 / 138; }
+[data-fig="stages_viewswap"] .fig-stage { aspect-ratio: 248.4 / 232; }
+[data-fig] .fig-stage.fig-fallback-on { aspect-ratio: auto; }
+
+.fig-stage.fig-anim { position: relative; }
+.fig-stage .fig-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig-stage .fig-svg text { font-kerning: normal; white-space: pre; }
+.fig-stage > img.fig-fallback { display: block; width: 100%; height: auto; }
+
+.fig-replay {
+  position: absolute; right: 6px; bottom: 6px; z-index: 2;
+  width: 24px; height: 24px; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--line, #3B3935); border-radius: 50%;
+  background: var(--bg-deep, #121212); color: var(--text2, #B9B2A3);
+  cursor: pointer; opacity: 0; transition: opacity .2s ease, color .2s ease, border-color .2s ease;
+}
+.fig-replay svg { width: 12px; height: 12px; display: block; }
+.fig-replay.is-shown { opacity: .35; }
+.fig-stage:hover .fig-replay.is-shown, .fig-replay:focus-visible { opacity: .75; }
+.fig-replay:hover, .fig-replay:focus-visible { opacity: 1; color: var(--text, #EAE3D2); border-color: var(--muted, #7D786F); }
+.fig-replay:focus-visible { outline: 2px solid var(--dream, #F0A043); outline-offset: 2px; }
+@media (hover: none) { .fig-replay.is-shown { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .fig-replay { display: none; } }

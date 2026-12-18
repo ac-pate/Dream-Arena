@@ -1,0 +1,80 @@
+/* Animated Figure 1 (architecture). Everything lives inside #arch-stage; geometry is in % of a 504 x 291 stage
+   (the figure's point grid), so it scales with the column. --u (px per figure point) is set by js/arch.js. */
+/* reserve the figure's height before the script has built anything (deep links land in the right place) */
+#arch-stage { aspect-ratio: 504 / 291; }
+.arch-root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 504 / 291;
+  --u: 2.34px;
+  contain: layout paint;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@supports not (aspect-ratio: 1) {
+  .arch-root { height: 0; padding-bottom: 57.738%; }
+}
+.arch-root > * { position: absolute; }
+.arch-static, .arch-live, .arch-live > svg, .arch-over {
+  left: 0; top: 0; width: 100%; height: 100%; display: block;
+}
+.arch-static { object-fit: contain; }
+.arch-static:not([src]) { visibility: hidden; }
+.arch-live { opacity: 0; transition: opacity .5s ease; }
+.arch-root.is-live .arch-live { opacity: 1; }
+.arch-root.is-live .arch-static { visibility: hidden; transition: visibility 0s .5s; }
+.arch-live > * { position: absolute; }
+.arch-over { pointer-events: none; overflow: visible; will-change: transform; }
+.arch-tile {
+  display: block;
+  border-radius: calc(2.2 * var(--u));
+  background: #222;
+  /* the hairline border is drawn above the tile by the overlay SVG, exactly as in the figure */
+}
+/* cell rasters: one canvas pixel per cell, the grid lines are drawn above them by the overlay SVG */
+.arch-cells {
+  display: block;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+.arch-video { width: 2px; height: 2px; opacity: 0; pointer-events: none; left: 0; top: 0; }
+
+/* play / pause */
+.arch-btn {
+  z-index: 5;
+  right: calc(9 * var(--u));
+  top: calc(9.5 * var(--u));
+  width: 30px; height: 30px;
+  margin: 0; padding: 0;
+  border: 1px solid #3B3935;
+  border-radius: 15px;
+  background: rgba(18, 18, 18, .72);
+  color: #B9B2A3;
+  font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1;
+  letter-spacing: .02em;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  opacity: .55;
+  transition: opacity .2s ease, border-color .2s ease, color .2s ease;
+}
+.arch-btn:hover, .arch-btn:focus-visible { opacity: 1; color: #EAE3D2; border-color: #7D786F; }
+.arch-btn:focus-visible { outline: 2px solid var(--dream, #F0A043); outline-offset: 2px; }
+.arch-btn svg { width: 12px; height: 12px; display: block; flex: none; }
+/* small screens: a small visual button inside the panel corner, with an invisible 40 px tap area */
+.arch-btn::after { content: ""; position: absolute; inset: -8px; }
+@media (max-width: 600px) {
+  .arch-btn { width: 24px; height: 24px; right: calc(10 * var(--u)); top: calc(10 * var(--u)); }
+  .arch-btn svg { width: 10px; height: 10px; }
+}
+/* static mode (reduced motion, autoplay blocked, error): the same corner, with a short label, so the button
+   does not cover the figure */
+.arch-root.is-static .arch-btn {
+  width: auto; padding: 0 12px 0 10px;
+  opacity: .92; color: #EAE3D2; border-color: #5A5650;
+  background: rgba(18, 18, 18, .85);
+}
+.arch-root.is-static .arch-btn:hover, .arch-root.is-static .arch-btn:focus-visible { opacity: 1; border-color: #7D786F; }
+@media (max-width: 600px) {
+  .arch-root.is-static .arch-btn { height: 26px; padding: 0 9px 0 8px; font-size: 11px; gap: 5px; }
+}

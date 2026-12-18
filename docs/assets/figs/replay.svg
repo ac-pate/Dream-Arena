@@ -1,0 +1,976 @@
+<svg class="fig-svg" data-name="replay" stroke-linejoin="round" stroke-linecap="butt" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="138pt" viewBox="0 0 504 138" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g>
+  <g>
+   <path d="M 0 138 
+L 504 138 
+L 504 0 
+L 0 0 
+L 0 138 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 6 137 
+L 498 137 
+Q 503 137 503 132 
+L 503 6 
+Q 503 1 498 1 
+L 6 1 
+Q 1 1 1 6 
+L 1 132 
+Q 1 137 6 137 
+z
+" clip-path="url(#replay-m-p6007d8bcab)" style="fill: #1b1b1b; stroke: #3b3935; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <path d="M 9.2 17.6 
+L 165.26 17.6 
+Q 167.46 17.6 167.46 15.4 
+L 167.46 9.2 
+Q 167.46 7 165.26 7 
+L 9.2 7 
+Q 7 7 7 9.2 
+L 7 15.4 
+Q 7 17.6 9.2 17.6 
+z
+" clip-path="url(#replay-m-p6007d8bcab)" style="fill: #222222; stroke: #3b3935; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 6.2px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b9b2a3" x="11" y="14.186812" transform="rotate(-0 11 14.186812)">D R E A M  A G A I N S T  T H E  R E A L  R E C O R D I N G ,  R E P L A Y  T E S T</text>
+   </g>
+   <g>
+    <path d="M 9 26.5 
+L 20 26.5 
+" clip-path="url(#replay-m-p6007d8bcab)" style="fill: none; stroke: #b5dc5a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <text style="font-size: 6.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b9b2a3" x="23" y="28.7" transform="rotate(-0 23 28.7)">validation, 66 episodes</text>
+   </g>
+   <g>
+    <path d="M 95.2 26.5 
+L 106.2 26.5 
+" clip-path="url(#replay-m-p6007d8bcab)" style="fill: none; stroke: #f2789f; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <text style="font-size: 6.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b9b2a3" x="109.2" y="28.7" transform="rotate(-0 109.2 28.7)">held-out X-VLA recordings, 34</text>
+   </g>
+   <g>
+    <path d="M 198.59 26.5 
+L 209.59 26.5 
+" clip-path="url(#replay-m-p6007d8bcab)" style="fill: none; stroke-dasharray: 1.2,1.6; stroke-dashoffset: 0; stroke: #b9b2a3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <text style="font-size: 6.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b9b2a3" x="212.59" y="28.7" transform="rotate(-0 212.59 28.7)">repeat the last real frame</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #eae3d2" x="35" y="43" transform="rotate(-0 35 43)">Top camera</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #eae3d2" x="161" y="43" transform="rotate(-0 161 43)">Left wrist</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #eae3d2" x="287" y="43" transform="rotate(-0 287 43)">Right wrist</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #eae3d2" x="413" y="43" transform="rotate(-0 413 43)">Joint state</text>
+   </g>
+  </g>
+  <g id="replay-plot-0">
+   <g>
+    <path d="M 35 110 
+L 117 110 
+L 117 51 
+L 35 51 
+L 35 110 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="replay-m-m893935967d" d="M 0 0 
+L 0 2.2 
+" style="stroke: #7d786f; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="35" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="35" y="119.041812" transform="rotate(-0 35 119.041812)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="55.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="55.5" y="119.041812" transform="rotate(-0 55.5 119.041812)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="76" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="76" y="119.041812" transform="rotate(-0 76 119.041812)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="96.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="96.5" y="119.041812" transform="rotate(-0 96.5 119.041812)">15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="117" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="117" y="119.041812" transform="rotate(-0 117 119.041812)">20</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-weight: 600; font-size: 6px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="76" y="127.671437" transform="rotate(-0 76 127.671437)">S E C O N D S</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 35 110 
+L 117 110 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="replay-m-m459b3d49f0" d="M 0 0 
+L -2.2 0 
+" style="stroke: #7d786f; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="35" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="30.8" y="112.420906" transform="rotate(-0 30.8 112.420906)">0.00</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 35 85.523441 
+L 117 85.523441 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="35" y="85.523441" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="30.8" y="87.944347" transform="rotate(-0 30.8 87.944347)">0.15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 35 61.046881 
+L 117 61.046881 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="35" y="61.046881" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="30.8" y="63.467788" transform="rotate(-0 30.8 63.467788)">0.30</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-weight: 600; font-size: 6px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="14.802563" y="80.5" transform="rotate(-90 14.802563 80.5)">L P I P S</text>
+    </g>
+   </g>
+   <g id="replay-base-0-val-copy" data-anim="fade" data-t="0" data-dur="320">
+    <path d="M 39.1 107.351693 
+L 43.2 103.388726 
+L 47.3 97.435008 
+L 51.4 93.221079 
+L 55.5 90.446952 
+L 59.6 87.453762 
+L 63.7 85.578054 
+L 67.8 83.951384 
+L 71.9 84.330901 
+L 76 82.412271 
+L 80.1 81.528909 
+L 84.2 78.758725 
+L 88.3 76.363606 
+L 92.4 75.332002 
+L 96.5 73.63126 
+L 100.6 72.51062 
+L 104.7 69.529057 
+L 108.8 69.869494 
+L 112.9 70.246699 
+L 117 70.596398 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #b5dc5a; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="replay-base-0-held-copy" data-anim="fade" data-t="0" data-dur="320">
+    <path d="M 39.1 104.231334 
+L 43.2 100.986431 
+L 47.3 99.822153 
+L 51.4 99.202515 
+L 55.5 98.215726 
+L 59.6 96.741399 
+L 63.7 96.252572 
+L 67.8 94.694677 
+L 71.9 92.711599 
+L 76 90.996207 
+L 80.1 90.074197 
+L 84.2 90.046611 
+L 88.3 89.442575 
+L 92.4 88.366948 
+L 96.5 87.976385 
+L 100.6 87.224654 
+L 104.7 84.915697 
+L 108.8 83.153569 
+L 112.9 81.065793 
+L 117 80.651931 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #f2789f; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 35 110 
+L 35 51 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 35 110 
+L 117 110 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="replay-line-0-val" data-anim="sweep" data-t="120" data-dur="1150" data-x="35.00" data-w="82.00">
+    <path d="M 39.1 108.263554 
+L 43.2 106.871209 
+L 47.3 105.234347 
+L 51.4 103.985924 
+L 55.5 102.64405 
+L 59.6 101.219766 
+L 63.7 99.83339 
+L 67.8 99.679749 
+L 71.9 99.390023 
+L 76 98.546251 
+L 80.1 97.639656 
+L 84.2 96.287706 
+L 88.3 95.320454 
+L 92.4 95.036122 
+L 96.5 94.542776 
+L 100.6 94.543085 
+L 104.7 93.355804 
+L 108.8 93.294581 
+L 112.9 93.68404 
+L 117 93.738376 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke: #b5dc5a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="replay-line-0-held" data-anim="sweep" data-t="120" data-dur="1150" data-x="35.00" data-w="82.00">
+    <path d="M 39.1 72.130487 
+L 43.2 67.146157 
+L 47.3 64.204207 
+L 51.4 62.257282 
+L 55.5 60.677659 
+L 59.6 59.286811 
+L 63.7 58.613485 
+L 67.8 57.983012 
+L 71.9 57.159951 
+L 76 56.363481 
+L 80.1 55.853729 
+L 84.2 55.698467 
+L 88.3 55.433383 
+L 92.4 55.764776 
+L 96.5 55.933073 
+L 100.6 55.366321 
+L 104.7 55.025663 
+L 108.8 54.618214 
+L 112.9 53.726836 
+L 117 54.167623 
+" clip-path="url(#replay-m-p2789411006)" style="fill: none; stroke: #f2789f; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="replay-plot-1">
+   <g>
+    <path d="M 161 110 
+L 243 110 
+L 243 51 
+L 161 51 
+L 161 110 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="161" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="161" y="119.041812" transform="rotate(-0 161 119.041812)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="181.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="181.5" y="119.041812" transform="rotate(-0 181.5 119.041812)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="202" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="202" y="119.041812" transform="rotate(-0 202 119.041812)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="222.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="222.5" y="119.041812" transform="rotate(-0 222.5 119.041812)">15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="243" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="243" y="119.041812" transform="rotate(-0 243 119.041812)">20</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-weight: 600; font-size: 6px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="202" y="127.671437" transform="rotate(-0 202 127.671437)">S E C O N D S</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 161 110 
+L 243 110 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="161" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="156.8" y="112.420906" transform="rotate(-0 156.8 112.420906)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 161 86.89103 
+L 243 86.89103 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="161" y="86.89103" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="156.8" y="89.311936" transform="rotate(-0 156.8 89.311936)">0.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 161 63.78206 
+L 243 63.78206 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="161" y="63.78206" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="156.8" y="66.202966" transform="rotate(-0 156.8 66.202966)">0.4</text>
+     </g>
+    </g>
+   </g>
+   <g id="replay-base-1-val-copy" data-anim="fade" data-t="60" data-dur="320">
+    <path d="M 165.1 103.441093 
+L 169.2 94.685376 
+L 173.3 78.803136 
+L 177.4 67.23628 
+L 181.5 60.689407 
+L 185.6 59.842963 
+L 189.7 55.796264 
+L 193.8 54.020636 
+L 197.9 55.372334 
+L 202 53.681035 
+L 206.1 54.562706 
+L 210.2 56.448326 
+L 214.3 57.961642 
+L 218.4 59.466588 
+L 222.5 59.339074 
+L 226.6 59.856779 
+L 230.7 58.027106 
+L 234.8 59.564213 
+L 238.9 60.184881 
+L 243 60.667418 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #b5dc5a; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="replay-base-1-held-copy" data-anim="fade" data-t="60" data-dur="320">
+    <path d="M 165.1 84.344006 
+L 169.2 74.29863 
+L 173.3 71.612412 
+L 177.4 70.458758 
+L 181.5 69.305825 
+L 185.6 66.346933 
+L 189.7 66.284801 
+L 193.8 66.192611 
+L 197.9 63.366091 
+L 202 61.775218 
+L 206.1 60.296638 
+L 210.2 59.852365 
+L 214.3 59.956003 
+L 218.4 59.130207 
+L 222.5 59.35434 
+L 226.6 58.277284 
+L 230.7 58.869551 
+L 234.8 59.94249 
+L 238.9 61.209078 
+L 243 60.50921 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #f2789f; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 161 110 
+L 161 51 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 161 110 
+L 243 110 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="replay-line-1-val" data-anim="sweep" data-t="230" data-dur="1150" data-x="161.00" data-w="82.00">
+    <path d="M 165.1 107.301744 
+L 169.2 102.827514 
+L 173.3 95.796123 
+L 177.4 89.098745 
+L 181.5 84.956943 
+L 185.6 83.419013 
+L 189.7 79.646489 
+L 193.8 79.077815 
+L 197.9 80.455806 
+L 202 79.361388 
+L 206.1 78.896031 
+L 210.2 79.209484 
+L 214.3 80.309353 
+L 218.4 82.598005 
+L 222.5 83.811681 
+L 226.6 83.871423 
+L 230.7 82.649471 
+L 234.8 83.992469 
+L 238.9 83.535186 
+L 243 84.024978 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke: #b5dc5a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="replay-line-1-held" data-anim="sweep" data-t="230" data-dur="1150" data-x="161.00" data-w="82.00">
+    <path d="M 165.1 97.51768 
+L 169.2 93.120013 
+L 173.3 92.195455 
+L 177.4 88.957849 
+L 181.5 87.042763 
+L 185.6 85.021396 
+L 189.7 83.791417 
+L 193.8 83.989588 
+L 197.9 83.642408 
+L 202 82.220637 
+L 206.1 80.08748 
+L 210.2 80.111538 
+L 214.3 81.257292 
+L 218.4 80.904169 
+L 222.5 79.486999 
+L 226.6 77.689685 
+L 230.7 78.348459 
+L 234.8 78.448629 
+L 238.9 76.937244 
+L 243 76.957677 
+" clip-path="url(#replay-m-pc216b89e7e)" style="fill: none; stroke: #f2789f; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="replay-plot-2">
+   <g>
+    <path d="M 287 110 
+L 369 110 
+L 369 51 
+L 287 51 
+L 287 110 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="287" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="287" y="119.041812" transform="rotate(-0 287 119.041812)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="307.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="307.5" y="119.041812" transform="rotate(-0 307.5 119.041812)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="328" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="328" y="119.041812" transform="rotate(-0 328 119.041812)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="348.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="348.5" y="119.041812" transform="rotate(-0 348.5 119.041812)">15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="369" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="369" y="119.041812" transform="rotate(-0 369 119.041812)">20</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-weight: 600; font-size: 6px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="328" y="127.671437" transform="rotate(-0 328 127.671437)">S E C O N D S</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 287 110 
+L 369 110 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="287" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="282.8" y="112.420906" transform="rotate(-0 282.8 112.420906)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 287 88.054622 
+L 369 88.054622 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="287" y="88.054622" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="282.8" y="90.475528" transform="rotate(-0 282.8 90.475528)">0.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 287 66.109243 
+L 369 66.109243 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="287" y="66.109243" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="282.8" y="68.53015" transform="rotate(-0 282.8 68.53015)">0.4</text>
+     </g>
+    </g>
+   </g>
+   <g id="replay-base-2-val-copy" data-anim="fade" data-t="120" data-dur="320">
+    <path d="M 291.1 104.914309 
+L 295.2 98.763332 
+L 299.3 91.700392 
+L 303.4 86.235685 
+L 307.5 82.107376 
+L 311.6 76.938156 
+L 315.7 72.967713 
+L 319.8 72.296347 
+L 323.9 70.974504 
+L 328 69.813388 
+L 332.1 66.368667 
+L 336.2 63.874896 
+L 340.3 61.328742 
+L 344.4 61.340527 
+L 348.5 59.554358 
+L 352.6 56.785849 
+L 356.7 53.735272 
+L 360.8 54.467003 
+L 364.9 54.805389 
+L 369 57.663445 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #b5dc5a; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="replay-base-2-held-copy" data-anim="fade" data-t="120" data-dur="320">
+    <path d="M 291.1 97.2272 
+L 295.2 92.813002 
+L 299.3 92.088162 
+L 303.4 90.851698 
+L 307.5 89.405359 
+L 311.6 87.976086 
+L 315.7 87.067612 
+L 319.8 83.84498 
+L 323.9 81.430762 
+L 328 78.472087 
+L 332.1 77.444511 
+L 336.2 76.530572 
+L 340.3 75.753683 
+L 344.4 74.339658 
+L 348.5 71.397291 
+L 352.6 69.489664 
+L 356.7 66.976736 
+L 360.8 65.236048 
+L 364.9 64.332208 
+L 369 64.421901 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #f2789f; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 287 110 
+L 287 51 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 287 110 
+L 369 110 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="replay-line-2-val" data-anim="sweep" data-t="340" data-dur="1150" data-x="287.00" data-w="82.00">
+    <path d="M 291.1 108.44071 
+L 295.2 107.044096 
+L 299.3 104.968485 
+L 303.4 103.422098 
+L 307.5 101.777556 
+L 311.6 99.388262 
+L 315.7 95.900941 
+L 319.8 95.395836 
+L 323.9 95.586968 
+L 328 94.375743 
+L 332.1 92.15089 
+L 336.2 90.426115 
+L 340.3 88.981516 
+L 344.4 87.258607 
+L 348.5 85.026654 
+L 352.6 83.296172 
+L 356.7 79.563605 
+L 360.8 78.540124 
+L 364.9 79.101177 
+L 369 80.4721 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke: #b5dc5a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="replay-line-2-held" data-anim="sweep" data-t="340" data-dur="1150" data-x="287.00" data-w="82.00">
+    <path d="M 291.1 102.921499 
+L 295.2 101.275429 
+L 299.3 99.347225 
+L 303.4 97.212425 
+L 307.5 94.054845 
+L 311.6 91.753048 
+L 315.7 88.774696 
+L 319.8 87.018892 
+L 323.9 83.028605 
+L 328 81.849983 
+L 332.1 80.439037 
+L 336.2 78.889443 
+L 340.3 77.416467 
+L 344.4 75.816827 
+L 348.5 74.611711 
+L 352.6 73.138993 
+L 356.7 71.770759 
+L 360.8 70.828503 
+L 364.9 70.903401 
+L 369 69.653779 
+" clip-path="url(#replay-m-p520f9581a6)" style="fill: none; stroke: #f2789f; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="replay-plot-3">
+   <g>
+    <path d="M 413 110 
+L 495 110 
+L 495 51 
+L 413 51 
+L 413 110 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="413" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="413" y="119.041812" transform="rotate(-0 413 119.041812)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="433.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="433.5" y="119.041812" transform="rotate(-0 433.5 119.041812)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="454" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="454" y="119.041812" transform="rotate(-0 454 119.041812)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="474.5" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="474.5" y="119.041812" transform="rotate(-0 474.5 119.041812)">15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m893935967d" x="495" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="495" y="119.041812" transform="rotate(-0 495 119.041812)">20</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-weight: 600; font-size: 6px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="454" y="127.671437" transform="rotate(-0 454 127.671437)">S E C O N D S</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 413 110 
+L 495 110 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="413" y="110" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="408.8" y="112.420906" transform="rotate(-0 408.8 112.420906)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 413 86.678723 
+L 495 86.678723 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="413" y="86.678723" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="408.8" y="89.099629" transform="rotate(-0 408.8 89.099629)">0.4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 413 63.357445 
+L 495 63.357445 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke: #2b2a28; stroke-width: 0.5; stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#replay-m-m459b3d49f0" x="413" y="63.357445" style="fill: #7d786f; stroke: #7d786f; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 6.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="408.8" y="65.778352" transform="rotate(-0 408.8 65.778352)">0.8</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-weight: 600; font-size: 6px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b9b2a3" x="396.182375" y="80.5" transform="rotate(-90 396.182375 80.5)">N O R M A L I S E D  E R R O R</text>
+    </g>
+   </g>
+   <g id="replay-base-3-val-copy" data-anim="fade" data-t="180" data-dur="320">
+    <path d="M 417.1 108.754858 
+L 421.2 104.948032 
+L 425.3 96.625162 
+L 429.4 87.808686 
+L 433.5 80.029788 
+L 437.6 76.147781 
+L 441.7 70.059891 
+L 445.8 67.731979 
+L 449.9 67.541373 
+L 454 66.588433 
+L 458.1 65.393333 
+L 462.2 64.189132 
+L 466.3 62.102433 
+L 470.4 62.311154 
+L 474.5 59.798854 
+L 478.6 56.268024 
+L 482.7 53.802245 
+L 486.8 55.742199 
+L 490.9 56.892478 
+L 495 56.950638 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #b5dc5a; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="replay-base-3-held-copy" data-anim="fade" data-t="180" data-dur="320">
+    <path d="M 417.1 103.249424 
+L 421.2 97.723186 
+L 425.3 94.438538 
+L 429.4 91.454426 
+L 433.5 90.236312 
+L 437.6 88.272364 
+L 441.7 87.765832 
+L 445.8 85.073053 
+L 449.9 80.765848 
+L 454 76.380046 
+L 458.1 74.178815 
+L 462.2 72.552124 
+L 466.3 72.020039 
+L 470.4 71.458659 
+L 474.5 73.395843 
+L 478.6 73.699374 
+L 482.7 73.168513 
+L 486.8 69.637375 
+L 490.9 67.69361 
+L 495 66.479047 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke-dasharray: 1.08,1.44; stroke-dashoffset: 0; stroke: #f2789f; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 413 110 
+L 413 51 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 413 110 
+L 495 110 
+" style="fill: none; stroke: #5a5650; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="replay-line-3-val" data-anim="sweep" data-t="450" data-dur="1150" data-x="413.00" data-w="82.00">
+    <path d="M 417.1 109.847137 
+L 421.2 109.722437 
+L 425.3 109.626442 
+L 429.4 109.531324 
+L 433.5 109.406973 
+L 437.6 109.342437 
+L 441.7 109.30165 
+L 445.8 109.215752 
+L 449.9 109.168999 
+L 454 109.147234 
+L 458.1 109.127675 
+L 462.2 109.102354 
+L 466.3 109.110445 
+L 470.4 109.115039 
+L 474.5 109.102138 
+L 478.6 109.09484 
+L 482.7 109.023495 
+L 486.8 109.122616 
+L 490.9 109.089498 
+L 495 109.009647 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke: #b5dc5a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="replay-line-3-held" data-anim="sweep" data-t="450" data-dur="1150" data-x="413.00" data-w="82.00">
+    <path d="M 417.1 109.269475 
+L 421.2 109.123321 
+L 425.3 109.03661 
+L 429.4 108.964217 
+L 433.5 108.950269 
+L 437.6 108.886305 
+L 441.7 108.845769 
+L 445.8 108.720073 
+L 449.9 108.72936 
+L 454 108.543954 
+L 458.1 108.596592 
+L 462.2 108.570845 
+L 466.3 108.737903 
+L 470.4 108.680593 
+L 474.5 108.670048 
+L 478.6 108.646117 
+L 482.7 108.372433 
+L 486.8 108.62918 
+L 490.9 108.586304 
+L 495 108.475721 
+" clip-path="url(#replay-m-p8089e74324)" style="fill: none; stroke: #f2789f; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="replay-label-3-0" data-anim="fade" data-t="1350" data-dur="300">
+    <text style="font-size: 6.4px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b9b2a3" x="495" y="104.606776" transform="rotate(-0 495 104.606776)">model, both sets</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="replay-m-p6007d8bcab">
+   <rect x="0" y="0" width="504" height="138"/>
+  </clipPath>
+  <clipPath id="replay-m-p2789411006">
+   <rect x="35" y="51" width="82" height="59"/>
+  </clipPath>
+  <clipPath id="replay-m-pc216b89e7e">
+   <rect x="161" y="51" width="82" height="59"/>
+  </clipPath>
+  <clipPath id="replay-m-p520f9581a6">
+   <rect x="287" y="51" width="82" height="59"/>
+  </clipPath>
+  <clipPath id="replay-m-p8089e74324">
+   <rect x="413" y="51" width="82" height="59"/>
+  </clipPath>
+ </defs>
+</svg>
