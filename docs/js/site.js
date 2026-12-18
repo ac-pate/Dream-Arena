@@ -57,18 +57,6 @@
   });
 
   // ---------- nav: highlight current section ----------
-  var navBar = document.querySelector(".nav-links");
-  if (navBar) {
-    var fadeEdges = function () {
-      var end = navBar.scrollLeft + navBar.clientWidth >= navBar.scrollWidth - 2;
-      navBar.classList.toggle("scrolled", navBar.scrollLeft > 2 && !end);
-      navBar.classList.toggle("at-end", navBar.scrollLeft > 2 && end);
-      navBar.classList.toggle("fits", navBar.scrollWidth <= navBar.clientWidth + 2);
-    };
-    navBar.addEventListener("scroll", fadeEdges, { passive: true });
-    window.addEventListener("resize", fadeEdges);
-    fadeEdges();
-  }
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
   var byId = {};
   links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
@@ -227,14 +215,14 @@
     '<path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
   Array.prototype.slice.call(document.querySelectorAll("figure.fig")).forEach(function (fig) {
     var img = fig.querySelector("img[data-zoom]");
-    var src = fig.getAttribute("data-full") || (img && img.getAttribute("src"));
+    var name = fig.getAttribute("data-fig");
+    var src = fig.getAttribute("data-full") || (img && img.getAttribute("src")) || (name ? "assets/img/" + name + ".png" : null);
     if (!src) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "fig-full";
     b.innerHTML = fullIcon + "View full size";
     var cap = fig.querySelector("figcaption");
-    var num = cap && cap.querySelector("b") ? cap.querySelector("b").textContent.replace(/\.$/, "") : "figure";
-    b.setAttribute("aria-label", "View " + num + " full size");
+    b.setAttribute("aria-label", "View the figure full size");
     b.addEventListener("click", function () { openImage(src, (img && img.alt) || (cap ? cap.textContent.trim() : "")); });
     if (cap) fig.insertBefore(b, cap); else fig.appendChild(b);
   });

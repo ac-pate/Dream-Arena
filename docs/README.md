@@ -9,7 +9,7 @@ https://ac-pate.github.io/Dream-Arena/ from the repository https://github.com/ac
 ```
 index.html              the page
 css/site.css            layout, type, colour tokens (:root), video chips, tables, lightbox
-css/figures.css         animated charts (Figures 3, 4, 5, 9)
+css/figures.css         animated charts (data, training, replay, stages, and the three extras)
 css/arch.css            animated Figure 1
 js/site.js              play videos only while in view, lazy posters, nav highlight, checkpoint selector,
                         lightbox and "View full size", BibTeX copy
@@ -50,14 +50,12 @@ Notes:
 
 ## Adding the code link later
 
-The model code is not public yet, so the hero has no "Code" button. When it is, add this to the `.btns` row in
-index.html, after the "Report (PDF)" button:
+The model code is not public yet, so the links line under the title has no "Code" link. When it is, add this to
+the `<p class="links">` line in index.html, after "Report (PDF)":
 
 ```html
-<a class="btn" href="https://github.com/ac-pate/REPO" target="_blank" rel="noopener">
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>
-  Code
-</a>
+<span aria-hidden="true">·</span>
+<a href="https://github.com/ac-pate/REPO" target="_blank" rel="noopener">Code</a>
 ```
 and add the same URL to the Links list in the Cite section.
 
@@ -69,7 +67,11 @@ and add the same URL to the Links list in the Cite section.
 - Learning to dream: `extras/data/v1_trainer_rollouts/` (first episode of each), v0: `results/odin_v0/videos/step_172000_rollout.mp4`.
 - Nine squares: `results/step_68000/nine_square/`; long dream: `videos/showcase/08_...`; six settings:
   `results/final/{closed_loop_30,ablate_*}/eid1205.mp4`; VLA-JEPA test: `results/odin_minimal/runs/vlajepa_pretrained_dream/`.
-- Real-robot videos and workspace photo: the Mimic capstone site, https://the-mimic-robotics.github.io/ (audio removed).
-- Extra figures: `extras/figures/` (E04, E08, E09, E12), re-framed for the page (outer background set to the page
-  colour, in-image super-title and outer footnote cropped, saved as WebP). Extras that use the pre-re-judgement 2/30
-  count were left out.
+- Real robot vs dream (`real-vs-dream-1263.mp4`): `results/final/closed_loop_30/eid1263.mp4`, a held-out start, so
+  its reference row is X-VLA's own run on the real robot. Real row (left) and dream row (right), each as the overhead
+  view above the two wrist views scaled to 160x116, trimmed to the 44 s where the real recording lasts.
+- Real-robot side view (`real-xvla-lowlight.mp4`): the Mimic capstone site, https://the-mimic-robotics.github.io/
+  (audio removed).
+- Extra figures: `ex_replay_episodes`, `ex_breaks`, `ex_tokenizer` are animated like the report figures
+  (`assets/figs/`, PNG fallbacks in `assets/img/`); the view-swap-over-time extra is a static WebP from
+  `extras/figures/E09`.

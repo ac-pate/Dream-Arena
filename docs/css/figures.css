@@ -1,5 +1,5 @@
-/* Animated report figures (data, training, replay, stages_viewswap): see js/figures.js.
-   The SVGs are exported by tools/export_charts.py; their text is live text in Source Sans 3. */
+/* Animated report figures (data, training, replay, stages_viewswap) and extras (ex_*): see js/figures.js.
+   The SVGs are exported by tools/export_charts.py and tools/export_extras.py; their text is live text in Source Sans 3. */
 @font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("../assets/fonts/SourceSans3-Regular.woff") format("woff"); }
 @font-face { font-family: "Source Sans 3"; font-weight: 600; font-style: normal; font-display: swap;
@@ -9,10 +9,13 @@
 
 /* reserve each chart's height before its SVG is fetched, so deep links (#training, #failures, ...) land in the
    right place: the viewBox of assets/figs/<name>.svg (tools/export_charts.py prints them; keep in sync) */
-[data-fig="data"] .fig-stage { aspect-ratio: 504 / 131.1; }
+[data-fig="data"] .fig-stage { aspect-ratio: 504 / 113.1; }
 [data-fig="training"] .fig-stage { aspect-ratio: 504 / 142; }
 [data-fig="replay"] .fig-stage { aspect-ratio: 504 / 138; }
 [data-fig="stages_viewswap"] .fig-stage { aspect-ratio: 248.4 / 232; }
+[data-fig="ex_replay_episodes"] .fig-stage { aspect-ratio: 505 / 287.4; }
+[data-fig="ex_tokenizer"] .fig-stage { aspect-ratio: 501.96 / 178.392; }
+[data-fig="ex_breaks"] .fig-stage { aspect-ratio: 501.96 / 169.212; }
 [data-fig] .fig-stage.fig-fallback-on { aspect-ratio: auto; }
 
 .fig-stage.fig-anim { position: relative; }

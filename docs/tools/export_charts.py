@@ -13,6 +13,9 @@ Animation choreography is computed here and stored on the SVG elements; js/figur
     data-dur   duration (ms)
     data-x, data-w   sweep: clip-reveal region along x (svg user units)
 Also copies Source Sans 3 to docs/assets/fonts as WOFF.
+
+"data" is a site version (fig_data_site): the report's Figure 3 without its camera card (the page's hero video
+shows the three views), cards relettered a/b; it also writes the static fallback docs/assets/img/data.png (400 dpi).
 """
 import re, sys, shutil
 from pathlib import Path
@@ -26,6 +29,7 @@ sys.path.insert(0, str(REPORT))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 import figures_theme as TH
 import make_figures as MF
 
@@ -167,6 +171,108 @@ def tag_data(tg, fig, marks):
         tg.tag(v, f"cellval-{i}{j}", anim="fade", t=t + 120, dur=300)
 
 
+def tag_data_site(tg, fig, marks):
+    """Site version of Figure 3 (no camera card): b = bars, c = board."""
+    ax = fig.axes[0]
+    (pb0, pb1), (pc0, pc1) = marks
+    bars = [p for p in ax.patches[pb0["patches"]: pb1["patches"]] if abs(p.get_height() - 5.6) < 1e-6]
+    rows = {}
+    for p in bars:
+        rows.setdefault(round(p.get_y(), 2), []).append(p)
+    totals = [t_ for t_ in ax.texts[pb0["texts"]: pb1["texts"]] if t_.get_fontsize() == 7.0]
+    for r, (y, ps) in enumerate(sorted(rows.items(), reverse=True)):
+        x0 = min(p.get_x() for p in ps); x1 = max(p.get_x() + p.get_width() for p in ps)
+        t = 120 + r * 140; dur = 300 + 500 * (x1 - x0) / 300
+        for k, p in enumerate(ps):
+            tg.tag(p, f"bar-b-{r}-{k}", anim="sweep", t=t, dur=dur, x=x0, w=x1 - x0 + 0.5)
+        tg.tag(totals[r], f"label-b-{r}", anim="fade", t=t + dur * 0.75, dur=280)
+    cells = [p for p in ax.patches[pc0["patches"]: pc1["patches"]] if isinstance(p, Rectangle)][:9]
+    vals = [t_ for t_ in ax.texts[pc0["texts"]: pc1["texts"]] if t_.get_fontsize() == 6.8]
+    for k, (p, v) in enumerate(zip(cells, vals)):
+        i, j = divmod(k, 3)
+        t = 300 + (i + j) * 70
+        tg.tag(p, f"cell-{i}{j}", anim="pop", t=t, dur=380)
+        tg.tag(v, f"cellval-{i}{j}", anim="fade", t=t + 120, dur=300)
+
+
+def fig_data_site():
+    """Figure 3 for the site: the report's cards b (episodes by source and split) and c (episodes per target
+    square), drawn with the report's own helpers but without card a (the three camera views; the page's hero
+    video already shows them). The two cards share the full width; the board card puts its note beside the board."""
+    import collections, json
+    C = MF.C
+    eps = json.load(open(MF.RES / "train" / "episodes.json"))
+    M = MF.M
+    W = 7.0
+    th = 80.0                                          # content height shared by both cards
+    CH = TH.TAB + TH.GAP + th + TH.PAD
+    fig, ax = TH.canvas(W, (CH + 2 * M) / 72)
+    y0 = M; ct = y0 + CH - TH.TAB - TH.GAP
+    Wp = W * 72
+    bw = round((Wp - 2 * M - TH.GUTTER) * 0.585, 1)
+    bx0 = M
+    cx0 = bx0 + bw + TH.GUTTER; cwid = Wp - M - cx0
+    # ---------------- b: episodes by source and split
+    TH.card(ax, bx0, y0, bw, CH, tab="a · Episodes by source and split")
+    cnt = collections.Counter(((e["colour"], e["split"]) for e in eps))
+    rows = [("Teleoperation", "red X", [(cnt["red", "train"], "blue"), (cnt["red", "val"], "val")]),
+            ("Teleoperation", "blue O", [(cnt["blue", "train"], "blue"), (cnt["blue", "val"], "val")]),
+            ("X-VLA on the robot", "red X", [(cnt["red", "eval_rollout"], "pink")])]
+    mx = max(sum(n for n, _ in r[2]) for r in rows)
+    L = bw - 2 * TH.PAD - 30
+    pitch = (ct - 6 - (y0 + TH.PAD + 13.5)) / 2       # rows fill the content height (key sits on the tab line)
+    for i, (title, sub, parts) in enumerate(rows):
+        yy = ct - 6 - i * pitch
+        tot = sum(n for n, _ in parts)
+        TH.name(ax, bx0 + TH.PAD, yy, title, sub, size=7.4)
+        xx = bx0 + TH.PAD
+        for k, (n, col) in enumerate(parts):
+            w = max(L * n / mx, 1.6)
+            ax.add_patch(Rectangle((xx, yy - 12.5), w, 5.6, fc=C[col], zorder=4, **MF.bar_edge()))
+            xx += w + (0.9 if k < len(parts) - 1 else 0)
+        TH.T(ax, xx + 3, yy - 9.7, f"{tot:,}", 7.0, C["cream"], "semibold", va="center", z=6)
+    # key, right-aligned on the tab line
+    key = (("train", "blue"), ("validation", "val"), ("held out", "pink"))
+    kt = [TH.T(ax, 0, 0, word, 6.4, C["cream2"], z=6) for word, _ in key]
+    kw = sum(8 + TH.text_w(ax, t_) for t_ in kt) + 9 * (len(key) - 1)
+    xk = bx0 + bw - TH.PAD - kw
+    key_base = y0 + CH - TH.TAB_IN - TH.TAB_BOX / 2 - 2.3
+    for (word, col), t_ in zip(key, kt):
+        ax.add_patch(Rectangle((xk, key_base - 0.2), 5, 5, fc=C[col], zorder=4, **MF.bar_edge())); xk += 8
+        t_.set_position((xk, key_base))
+        xk += TH.text_w(ax, t_) + 9
+    # ---------------- c: target square (blue = recorded data); board left, note to its right
+    TH.card(ax, cx0, y0, cwid, CH, tab="b · Episodes per target square")
+    order = [["TL", "TM", "TR"], ["ML", "MM", "MR"], ["BL", "BM", "BR"]]
+    sq = collections.Counter(e["square"] for e in eps)
+    cs = 22.0
+    board = 3 * cs
+    gy = y0 + TH.PAD + (ct - (y0 + TH.PAD) - board) / 2
+    vals = [sq[s_] for r in order for s_ in r]; lo, hi = min(vals), max(vals)
+    # measure the note so board + note sit centred as one group
+    n1 = TH.T(ax, 0, 0, f"{sq[None]} episodes", 7.4, C["cream"], "bold", z=6)
+    n2 = TH.T(ax, 0, 0, "with no single", 6.4, C["muted"], z=6)
+    n3 = TH.T(ax, 0, 0, "target square", 6.4, C["muted"], z=6)
+    nw = max(TH.text_w(ax, t_) for t_ in (n1, n2, n3))
+    gap = 16
+    gx = cx0 + (cwid - (board + gap + nw)) / 2
+    for i, r in enumerate(order):
+        for j, s_ in enumerate(r):
+            xx = gx + j * cs; yy = gy + (2 - i) * cs
+            f = (sq[s_] - lo) / (hi - lo)
+            ax.add_patch(Rectangle((xx + 1.2, yy + 1.2), cs - 2.4, cs - 2.4, fc=C["blue"], alpha=0.14 + 0.36 * f,
+                                   ec="none", zorder=3))
+            TH.T(ax, xx + cs / 2, yy + cs / 2, str(sq[s_]), 6.8, C["cream"], "semibold", ha="center", va="center", z=6)
+    for k in (1, 2):
+        TH.line(ax, [(gx + k * cs, gy), (gx + k * cs, gy + board)], C["cream2"], 1.0, z=5)
+        TH.line(ax, [(gx, gy + k * cs), (gx + board, gy + k * cs)], C["cream2"], 1.0, z=5)
+    nx = gx + board + gap; ym = gy + board / 2
+    n1.set_position((nx, ym + 5.0)); n1.set_va("baseline")
+    n2.set_position((nx, ym - 4.2)); n2.set_va("baseline")
+    n3.set_position((nx, ym - 12.0)); n3.set_va("baseline")
+    TH.save(fig, None, "data")
+
+
 # ------------------------------------------------------------------ SVG post-processing
 def postprocess(svg, name, attrs):
     # drop the XML prolog / doctype / metadata so the file can be inlined
@@ -239,7 +345,9 @@ def save_svg(fig, outdir, name_, pdf=True, dpi=400):
     elif name_ == "data":
         af, bf = STATE["after"], STATE["before"]
         end = counts(fig.axes[0])
-        tag_data(tg, fig, [(af[0], bf[1]), (af[1], bf[2]), (af[2], end)])
+        # site version (fig_data_site): cards b and c only; the static fallback / zoom PNG is written alongside
+        tag_data_site(tg, fig, [(af[0], bf[1]), (af[1], end)])
+        fig.savefig(SITE / "assets" / "img" / "data.png", dpi=400, transparent=True)
     plt.rcParams["svg.fonttype"] = "path" if name_ in PATH_TEXT else "none"
     plt.rcParams["svg.hashsalt"] = name_
     plt.rcParams["svg.image_inline"] = True
@@ -282,7 +390,7 @@ if __name__ == "__main__":
     TH.card = card_spy
     for n in names:
         STATE.clear()
-        MF.FIGS[n]()
+        (fig_data_site if n == "data" else MF.FIGS[n])()
     export_fonts()
     # css/figures.css reserves each chart's height from these (aspect-ratio per data-fig); update it if they change
     print("viewBox sizes (keep css/figures.css aspect-ratio rules in sync):")

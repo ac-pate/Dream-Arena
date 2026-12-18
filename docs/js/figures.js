@@ -1,7 +1,8 @@
-/* Scroll-triggered animation of the report figures data, training, replay and stages_viewswap.
+/* Scroll-triggered animation of the report figures data, training, replay and stages_viewswap, and of the extra
+ * figures ex_replay_episodes, ex_tokenizer and ex_breaks (assets/figs/ex_*.svg, made by tools/export_extras.py).
  *
  * Markup: <figure class="fig" data-fig="training"><div class="fig-stage"></div><figcaption>...</figcaption></figure>
- * The SVG (assets/figs/<name>.svg, made by tools/export_charts.py) is fetched and inlined into .fig-stage.
+ * The SVG (assets/figs/<name>.svg, made by tools/export_charts.py or tools/export_extras.py) is fetched and inlined into .fig-stage.
  * Its elements carry the choreography as data attributes:
  *   data-anim  sweep | fade | grow-x | grow-y | pop | fade-seq
  *   data-t     start (ms) (fade-seq: one start per child, comma separated), data-dur  duration (ms)
@@ -15,7 +16,8 @@
  */
 (function () {
   "use strict";
-  var NAMES = ["data", "training", "replay", "stages_viewswap"];
+  var NAMES = ["data", "training", "replay", "stages_viewswap",
+               "ex_replay_episodes", "ex_tokenizer", "ex_breaks"];
   var SVGNS = "http://www.w3.org/2000/svg";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var base = document.documentElement.getAttribute("data-fig-base") || "";
