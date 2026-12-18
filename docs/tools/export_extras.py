@@ -38,6 +38,7 @@ from export_charts import postprocess, ease_inv
 SWEEP = 1150
 STAGGER = 150
 PNG_DPI = 300
+BASE = "#B9B2A3"     # neutral tone for baselines (dream error is amber, the project's dream colour)
 
 
 def adopt_report_theme():
@@ -192,13 +193,13 @@ def e08_site():
             ax = fig.add_axes([x0 / Wp, (ya1 - AXH) / Hp, AXW / Wp, AXH / Hp])
             T.style_ax(ax)
             segs = [np.column_stack([t, x]) for x in X]
-            ax.add_collection(LineCollection(segs, colors=T.TEAL, linewidths=0.35, alpha=0.22, capstyle="round",
+            ax.add_collection(LineCollection(segs, colors=T.AMBER, linewidths=0.35, alpha=0.16, capstyle="round",
                                              joinstyle="round", zorder=1.5), autolim=False)
             mx, mb = np.nanmedian(X, 0), np.nanmedian(B, 0)
-            ax.fill_between(t, np.nanpercentile(B, 25, 0), np.nanpercentile(B, 75, 0), color=T.AMBER, alpha=0.12,
+            ax.fill_between(t, np.nanpercentile(B, 25, 0), np.nanpercentile(B, 75, 0), color=BASE, alpha=0.10,
                             lw=0)
-            ax.plot(t, mb, color=T.AMBER, lw=1.0, ls=(0, (3, 1.5)))
-            ax.plot(t, mx, color=T.TEAL, lw=1.5)
+            ax.plot(t, mb, color=BASE, lw=1.0, ls=(0, (3, 1.5)))
+            ax.plot(t, mx, color=T.AMBER, lw=1.5)
             n = np.sum(~np.isnan(X[:, 4]))
             k5 = int(np.nansum(X[:, 4] < B[:, 4]))
             ok20 = ~np.isnan(X[:, -1])
@@ -218,7 +219,44 @@ def e08_site():
             ax.tick_params(labelsize=5.8, pad=2)
             T.axlabel(ax, "seconds dreamed", None, size=5.6)
             ax.xaxis.labelpad = 3.5
+    # one legend for the whole figure (both rows share the encoding), right-aligned on the first row-title line
+    fig._legend_items = replay_legend(fig, pt, xr=X0 + 3 * (AXW + GAPX) + AXW, ymid=Hp - M - PADT - 0.5 * ROWT)
     return T.save(fig, "E08_replay_per_episode")
+
+
+def replay_legend(fig, pt, xr, ymid):
+    """Direct swatch + label entries, laid out right to left so the last one ends at xr (points)."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Rectangle
+    FS, SW, G_SW, G_ENT = 6.0, 12.0, 3.5, 13.0
+    entries = [
+        ("eps", "dream error, each episode"),
+        ("med", "dream error, median"),
+        ("base", "repeat-last-frame baseline, median and middle 50%"),
+    ]
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    items, x = [], xr
+    for key, label in reversed(entries):
+        t = fig.text(x, ymid, label, transform=pt, fontsize=FS, color=T.INK2, ha="right", va="center_baseline")
+        w = t.get_window_extent(r).width * 72 / fig.dpi
+        xs1 = x - w - G_SW
+        xs0 = xs1 - SW
+        arts = []
+        if key == "eps":
+            for dy in (-1.6, 0.0, 1.6):
+                arts.append(Line2D([xs0, xs1], [ymid + dy + 0.3, ymid + dy - 0.3], transform=pt, color=T.AMBER,
+                                   lw=0.5, alpha=0.45, solid_capstyle="round"))
+        elif key == "med":
+            arts.append(Line2D([xs0, xs1], [ymid, ymid], transform=pt, color=T.AMBER, lw=1.5, solid_capstyle="round"))
+        else:
+            arts.append(Rectangle((xs0, ymid - 2.6), SW, 5.2, transform=pt, fc=BASE, alpha=0.16, lw=0))
+            arts.append(Line2D([xs0, xs1], [ymid, ymid], transform=pt, color=BASE, lw=1.0, ls=(0, (3, 1.5))))
+        for a in arts:
+            fig.add_artist(a)
+        items.append((key, arts, t))
+        x = xs0 - G_ENT
+    return items
 
 
 def tag_replay(tg, fig):
@@ -235,6 +273,11 @@ def tag_replay(tg, fig):
         tg.sweep(ax, eps, f"eps-{r}{c}", t0)
         tg.sweep(ax, med, f"line-{r}{c}", t0 + 40)
         tg.tag(ax.texts[0], f"label-{r}{c}", anim="fade", t=t0 + SWEEP - 250, dur=300)
+    # legend fades in at the start
+    for key, arts, txt in getattr(fig, "_legend_items", []):
+        for j, a in enumerate(arts):
+            tg.tag(a, f"legend-{key}-swatch{j}", anim="fade", t=0, dur=320)
+        tg.tag(txt, f"legend-{key}-label", anim="fade", t=0, dur=320)
 
 
 def fix_tokenizer(fig):

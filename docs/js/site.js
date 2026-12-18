@@ -94,7 +94,13 @@
       var wasPlaying = !vid.paused;
       vid.poster = b.dataset.poster;
       vid.src = b.dataset.src;
-      if (t) { try { vid.currentTime = t; } catch (e) { /* not seekable yet */ } }
+      // clips differ in length (4 s early checkpoints, about 20 s later ones): keep the time only if it fits
+      if (t) {
+        vid.addEventListener("loadedmetadata", function once() {
+          vid.removeEventListener("loadedmetadata", once);
+          if (t < vid.duration - 0.3) { try { vid.currentTime = t; } catch (e) { /* not seekable yet */ } }
+        });
+      }
       if (wasPlaying || (auto && box.dataset.inview)) tryPlay(vid);
       var v = parseFloat(b.dataset.lpips);
       if (fill) fill.style.width = Math.min(100, 100 * v / maxV) + "%";
@@ -114,6 +120,8 @@
         if (auto) { show((idx + 1) % btns.length, false); }
       });
     }
+    // advance when the current clip ends (no fixed timer); a clicked checkpoint loops instead
+    vid.loop = false; vid.removeAttribute("loop");
     vid.addEventListener("ended", function () {
       if (auto) show((idx + 1) % btns.length, false);
       else { vid.currentTime = 0; tryPlay(vid); }
