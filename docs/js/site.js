@@ -1,4 +1,4 @@
-/* Dream Arena project page: video playback, nav highlighting, checkpoint selector, lightbox, BibTeX copy. */
+/* Dream Arena project page: video playback, nav highlighting, checkpoint selector, lightbox. */
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -233,22 +233,5 @@
     b.setAttribute("aria-label", "View the figure full size");
     b.addEventListener("click", function () { openImage(src, (img && img.alt) || (cap ? cap.textContent.trim() : "")); });
     if (cap) fig.insertBefore(b, cap); else fig.appendChild(b);
-  });
-
-  // ---------- copy BibTeX ----------
-  Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var el = document.getElementById(btn.getAttribute("data-copy"));
-      if (!el) return;
-      var txt = el.textContent;
-      function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
-      else {
-        var r = document.createRange(); r.selectNodeContents(el);
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        try { document.execCommand("copy"); done(); } catch (e) { /* ignore */ }
-        s.removeAllRanges();
-      }
-    });
   });
 })();

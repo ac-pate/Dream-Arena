@@ -1,7 +1,17 @@
-/* The noise canvas js/intro.js lays over the hero video on first load. It exists
-   only while the reveal runs, so without JS (or after it) nothing here applies.
-   The labels (z-index 2) stay above it. */
-.di-noise {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
-  display: block; pointer-events: none; transition: opacity .28s ease-out;
+/* First load: the whole page resolves from noise (js/intro.js).
+   html.di-on is set by the inline script in <head> before first paint, so the first frame is already
+   noise; this cover stays until intro.js puts its canvas up, and the head script drops it after 3 s
+   if intro.js never runs. Without JS the class is never set (and <noscript> hides the cover anyway). */
+html.di-on::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+  background: #46433E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='120'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='1.25 0 0 0 -.33 0 1.25 0 0 -.345 0 0 1.25 0 -.36 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='192' height='120' filter='url(%23n)'/%3E%3C/svg%3E") center / cover no-repeat;
 }
+
+/* the noise canvas, low resolution and scaled up to the viewport */
+.di-noise {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483647;
+  display: block; pointer-events: none;
+}
+
+/* the page under the noise: blurred while it comes through, in a few discrete steps */
+html.di-blur .nav, html.di-blur main { filter: blur(var(--di-blur, 0px)); will-change: filter; }

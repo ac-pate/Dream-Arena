@@ -6,6 +6,7 @@
   --grid: #2B2A28;
   --text: #F0EBDF;
   --text2: #CCC5B5;
+  --body: #E7E6E1;   /* body paragraphs: near white, a touch warm; captions keep --cap */
   --head: #F8F6EF;
   --cap: #A9A294;
   --muted: #8C867C;
@@ -82,10 +83,11 @@ h2 {
 h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin: 3rem 0 .8rem; }
 h3.first { margin-top: 0; }
 .prose p, .lede {
-  color: var(--text2); font-size: 1rem; line-height: 1.75;
+  color: var(--body); font-size: 1rem; line-height: 1.75;
 }
+/* no automatic hyphenation: line breaks never add hyphens to the text */
 .prose p, .lede, figcaption {
-  text-align: justify; -webkit-hyphens: auto; hyphens: auto;
+  text-align: justify; -webkit-hyphens: manual; hyphens: manual;
 }
 /* narrow columns (narrow More cells, table notes, acknowledgements): ragged right, no rivers */
 .gal .narrow figcaption, .tcap, .ckpt-meter { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
@@ -100,7 +102,8 @@ h3.first { margin-top: 0; }
 .hero { padding: clamp(2.5rem, 7vw, 4.5rem) 0 0; }
 .hero h1 {
   font-weight: 800; font-size: clamp(2.9rem, 8.5vw, 4.75rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 .8rem;
-  color: #FBFAF6; text-shadow: 0 2px 1px rgba(0, 0, 0, .45), 0 0 34px rgba(255, 244, 222, .16);
+  /* the same thin dark edge as h2-h4 (0 1px 2px), scaled to the title size; no glow */
+  color: #FBFAF6; text-shadow: 0 2px 3px rgba(0, 0, 0, .55);
 }
 .hero .subtitle { font-family: var(--font-display); font-weight: 500; color: var(--text); font-size: clamp(1.08rem, 2.3vw, 1.38rem); line-height: 1.4; letter-spacing: -0.01em; margin: 0 0 1.2rem; }
 .byline { color: var(--text2); font-size: .95rem; line-height: 1.6; margin-bottom: .8rem; }
@@ -222,17 +225,7 @@ table.data td { color: var(--text); }
   .gal .portrait .clip-media { max-width: 240px; }
 }
 
-/* ---------- cite ---------- */
-.bib-wrap { position: relative; }
-.bib {
-  background: var(--bg-deep); border: 1px solid var(--line); border-radius: 4px;
-  padding: 1rem 1.1rem; overflow-x: auto; font-size: .8rem; line-height: 1.65; color: var(--text2); margin: 0;
-}
-.copy-btn {
-  position: absolute; top: .55rem; right: .55rem; font: inherit; font-size: .75rem; color: var(--text2);
-  background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: .25rem .55rem; cursor: pointer;
-}
-.copy-btn:hover { color: var(--text); border-color: var(--muted); }
+/* ---------- acknowledgements and links ---------- */
 .link-list { list-style: none; padding: 0; margin: 1.5rem 0 0; columns: 2 260px; column-gap: 2rem; }
 .link-list li { color: var(--text2); font-size: var(--fs-small); line-height: 1.9; }
 section.thanks { padding-bottom: clamp(3rem, 7vw, 4.5rem); }
@@ -260,7 +253,6 @@ body.lb-lock { overflow: hidden; }
   .chip.top, .chip.speed { top: 5px; } .chip.speed { right: 5px; } .chip.row2 { top: calc(50.56% + 5px); } .chip.v0-row2 { top: calc(50.62% + 5px); }
   .chip.vs-right { left: calc(50.62% + 5px); }
   .views { font-size: .6rem; }
-  .bib { padding-top: 2.6rem; }
   /* lightbox: images open at a readable size and can be panned (and pinch-zoomed) */
   .lb.lb-pan.open { display: block; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; padding: 3.5rem 0 2.5rem; }
   .lb.lb-pan img { display: block; width: 240vw; max-width: none; max-height: none; height: auto; margin: 0; border-radius: 0; }

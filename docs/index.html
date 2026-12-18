@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dream Arena: Evaluating a Robot VLA Policy Inside a Small Video World Model Trained From Scratch</title>
-<meta name="description" content="A small action-conditioned video world model of the Mimic bimanual robot, trained from scratch on about ten hours of robot data, used to run a frozen X-VLA policy inside its own dream. COMP 765 project, McGill University, Fall 2026.">
+<title>Dream Arena: Evaluating robot policies inside a small video world model trained from scratch</title>
+<meta name="description" content="A small action conditioned video world model of the Mimic bimanual robot, trained from scratch on about ten hours of robot data, used to run a frozen X-VLA policy inside its own dream. COMP 765 project, McGill University, Fall 2026.">
 <meta name="author" content="Achal Patel">
 <meta name="theme-color" content="#1B1B1B">
 <link rel="canonical" href="https://ac-pate.github.io/Dream-Arena/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ac-pate.github.io/Dream-Arena/">
-<meta property="og:title" content="Dream Arena: a robot VLA policy inside a small video world model">
+<meta property="og:title" content="Dream Arena: Evaluating robot policies inside a small video world model trained from scratch">
 <meta property="og:description" content="A world model trained from scratch on about ten hours of robot data stands in for the cameras while X-VLA acts inside it.">
 <meta property="og:image" content="https://ac-pate.github.io/Dream-Arena/assets/video/hero-dream-912.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,6 +22,9 @@
 <link rel="stylesheet" href="css/figures.css">
 <link rel="stylesheet" href="css/arch.css">
 <link rel="stylesheet" href="css/intro.css">
+<script>/* first load starts covered in noise (css/intro.css) until js/intro.js resolves it; never longer than 3 s */
+(function(){try{var d=document.documentElement;if(location.hash||document.visibilityState==="hidden"||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;d.classList.add("di-on");setTimeout(function(){if(!window.__diRun)d.classList.remove("di-on")},3000)}catch(e){}})();</script>
+<noscript><style>html.di-on::after{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +38,6 @@
       <li><a href="#results">Results</a></li>
       <li><a href="#conclusion">Conclusion</a></li>
       <li><a href="#more">More</a></li>
-      <li><a href="#cite">Citation</a></li>
     </ul>
   </div>
 </nav>
@@ -46,7 +48,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <h1>Dream Arena</h1>
-    <p class="subtitle">Evaluating a robot VLA policy inside a small video world model trained from scratch</p>
+    <p class="subtitle">Evaluating robot policies inside a small video world model trained from scratch</p>
     <p class="byline">
       <span class="name">Achal Patel</span><br>
       <span class="course">A course project for COMP 765: World Models for Robotic Decision Making and Control, McGill University, Fall 2026</span>
@@ -54,23 +56,22 @@
     <p class="btns">
       <a class="btn" href="assets/Dream_Arena_Report.pdf" target="_blank" rel="noopener">Report (PDF)</a>
       <a class="btn" href="https://the-mimic-robotics.github.io/" target="_blank" rel="noopener">Mimic capstone</a>
-      <a class="btn" href="#cite">BibTeX</a>
       <a class="btn" href="https://ac-pate.github.io/CADENCE-corner-selection/" target="_blank" rel="noopener">Another project: CADENCE</a>
     </p>
 
     <figure class="clip hero-media">
       <div class="clip-media">
-        <video data-autoplay muted loop playsinline preload="none" src="assets/video/hero-dream-912.mp4" poster="assets/video/hero-dream-912.jpg" width="804" height="176" aria-label="A 60 second closed-loop dream in which X-VLA completes the task, shown at double speed"></video>
+        <video data-autoplay muted loop playsinline preload="none" src="assets/video/hero-dream-912.mp4" poster="assets/video/hero-dream-912.jpg" width="804" height="176" aria-label="A 60 second closed loop dream in which X-VLA completes the task, shown at double speed"></video>
         <span class="chip dream top">Dream</span>
         <span class="chip speed">2&times;</span>
       </div>
       <div class="views"><span>Overhead</span><span>Left wrist</span><span>Right wrist</span><span></span></div>
-      <figcaption>Every frame here is generated. X-VLA sees only these dreamed frames, and its actions drive the world model, which draws what happens next. It picks up the red X, hands it to the other arm and places it on the bottom-left square. No robot was switched on. Shown at 2&times; speed.</figcaption>
+      <figcaption>Every frame here is generated, because X-VLA sees only these dreamed frames and its actions drive the world model, which draws what happens next. It picks up the red X, hands it to the other arm and places it on the bottom left square without the robot ever being switched on (shown at 2&times; speed).</figcaption>
     </figure>
 
     <div class="prose intro">
-      <p>Mimic is a low-cost bimanual mobile robot I built for my capstone, and for the demo it played tic-tac-toe. My plan for this course was a live demo of a new policy on it, but within a day of starting, the robot's onboard computer burned out its CPU. Testing policies on the real robot had been the gruelling part of the capstone anyway, so I tried an idea I had been curious about since then and let a world model learned from the robot's own recordings act as the simulator. A small video world model, written from scratch, stands in for the cameras while <span class="c-policy">X-VLA</span>, a policy trained on Mimic during the capstone, acts inside it.</p>
-      <p>The arms are learned almost perfectly and the small pieces are the weak point. The policy completes the whole task in 4 of 30 dreams (2 of 15, against 5 of 15 on the real robot), which is more than I expected from video this dreamlike. With other capstone policies still waiting for a robot, I called it Dream Arena, a place where VLA policies can be pitted against each other without the robot ever being switched on.</p>
+      <p>Mimic is a low cost bimanual mobile robot I built for my capstone, which played tic-tac-toe for the demo, and my plan for this course was to demo a new policy on it live, but within a day of starting, the robot's onboard computer burned out its CPU. Testing policies on the real robot had been the gruelling part of the capstone anyway, with hours spent just watching to see if the robot would do its job, so I tried an idea I had been curious about since then and let a world model learned from the robot's own recordings act as the simulator. I wrote a small video world model from scratch that stands in for the cameras, while <span class="c-policy">X-VLA</span>, a policy we trained on Mimic during the capstone, acts inside it.</p>
+      <p>The world model learns the arms almost perfectly but struggles with the small pieces, and even so the policy completes the whole task in 4 of 30 dreams (2 of 15, against 5 of 15 on the real robot), which is more than I expected from video this dreamlike. Since I also have other capstone policies still waiting for a robot, I called it Dream Arena, a place where VLA policies can be pitted against each other without the robot ever being switched on.</p>
     </div>
   </div>
 </header>
@@ -80,18 +81,18 @@
   <div class="wrap">
     <h2>How it works</h2>
     <div class="prose">
-      <p>Ctrl-World, the main reference, does this with a 1.5-billion-parameter model trained on 16 H100 GPUs. Mine has 174M parameters and was trained from scratch on one GPU with about 75 times less data, because I wanted to find out what it takes to build one.</p>
+      <p>Ctrl-World, the main reference, does the same thing with a model of 1.5 billion parameters trained on 16 H100 GPUs, while mine has 174M parameters and was trained from scratch on one GPU with about 75 times less data, because I wanted to find out what it takes to build one.</p>
     </div>
 
     <figure class="fig" id="fig-arch" data-fig="arch" data-full="assets/img/arch.png">
       <div class="fig-stage" id="arch-stage">
         <noscript><img src="assets/img/arch.png" alt="Architecture of Dream Arena: past frames are encoded into latents, a diffusion transformer predicts the next latents by flow sampling, a decoder turns them into the dreamed frames, and X-VLA acts on them."></noscript>
       </div>
-      <figcaption>One dream step. The last four steps of all three cameras are encoded into small latent grids by a frozen tokenizer. The transformer reads them with the joint state and the <span class="c-policy">action</span>, and samples the <span class="c-dream">next step</span> from noise in 8 Euler steps, which the decoder turns back into images. Fed its own predictions, the model dreams, and X-VLA acts on the dream exactly as it would on the robot.</figcaption>
+      <figcaption>In one dream step a frozen tokenizer encodes the last four steps of all three cameras into small latent grids, and the transformer reads them together with the joint state and the <span class="c-policy">action</span> and samples the <span class="c-dream">next step</span> from noise in 8 Euler steps, which the decoder turns back into images. Fed its own predictions, the model dreams, and X-VLA acts on the dream exactly as it would on the robot.</figcaption>
     </figure>
 
     <div class="prose block">
-      <p>Noise mixed into the past frames during training, an idea from GameNGen, keeps long dreams alive, and without it every dream collapses within seconds.</p>
+      <p>What keeps long dreams alive is an idea from GameNGen, where noise is mixed into the past frames during training, and without it every dream collapses within seconds.</p>
     </div>
   </div>
 </section>
@@ -103,8 +104,8 @@
     <div class="side">
       <div class="prose">
         <p>Mimic has two SO-101 arms on a mecanum base, and since the base stays still for this task, the policy controls 12 numbers, five joints and a gripper per arm.</p>
-        <p>No new data was collected. The capstone left about ten hours in 1,276 episodes, of which <span class="c-real">1,149 teleoperated episodes</span> are used for training and <span class="c-val">93 for validation</span>, while the <span class="c-heldout">34 recordings of X-VLA</span> on the real robot are held out completely.</p>
-        <p>Training ran for 150,000 steps, and step 144,000 is the checkpoint used everywhere.</p>
+        <p>I did not collect any new data, because the capstone had already left about ten hours in 1,276 episodes, of which <span class="c-real">1,149 teleoperated episodes</span> are used for training and <span class="c-val">93 for validation</span>, while the <span class="c-heldout">34 recordings of X-VLA</span> on the real robot are held out completely.</p>
+        <p>Training ran for 150,000 steps, and step 144,000 is the checkpoint used everywhere on this page.</p>
       </div>
       <figure class="fig fig-static">
         <img src="assets/img/mimic_robot.webp" width="1744" height="1100" loading="lazy" decoding="async" data-zoom alt="Left: the Mimic robot at its tic-tac-toe table with the overhead camera on a boom. Right: CAD model with numbered callouts.">
@@ -121,9 +122,9 @@
 
     <figure class="fig" id="fig-training" data-fig="training" data-full="assets/img/training.png">
       <div class="fig-stage">
-        <noscript><img src="assets/img/training.png" alt="Training loss and validation loss, and open-loop rollout error at 8, 32 and 64 steps against the repeat-last-frame baseline."></noscript>
+        <noscript><img src="assets/img/training.png" alt="Training loss and validation loss, and open loop rollout error at 8, 32 and 64 steps against a baseline that repeats the last frame."></noscript>
       </div>
-      <figcaption>Left, training and validation loss; right, the error of short validation dreams (LPIPS, a learned distance between images, lower is better) at 8, 32 and 64 steps. Dotted lines are the repeat-last-frame baseline.</figcaption>
+      <figcaption>On the left are the training and validation loss, and on the right the error of short validation dreams at 8, 32 and 64 steps (LPIPS, a learned distance between images, lower is better), with dotted lines for repeating the last frame.</figcaption>
     </figure>
 
     <div class="ckpt" data-ckpt data-baseline="0.239" data-max="0.55">
@@ -147,11 +148,11 @@
         <div class="views"><span>Overhead</span><span>Left wrist</span><span>Right wrist</span><span></span></div>
         <div class="ckpt-meter" aria-live="polite">
           <span>Validation error at 64 steps (LPIPS, average)</span>
-          <span class="bar"><span class="fill"></span><span class="base" title="repeat-last-frame baseline, 0.24"></span></span>
+          <span class="bar"><span class="fill"></span><span class="base" title="baseline that repeats the last frame, 0.24"></span></span>
           <span class="val">0.14</span>
           <span class="meter-note">the tick marks repeating the last frame, 0.24</span>
         </div>
-        <figcaption>Six checkpoints of one training run dream with the recorded actions, recording on top and dream below, at real speed. The early checkpoints only have the trainer's four-second samples, in which the left arm reaches for the red X and the scene dissolves or the pieces blur, while 68k and 144k are longer replays of another validation episode that follow the pick, the handover and the place.</figcaption>
+        <figcaption>Six checkpoints of one training run dream with the recorded actions, with the recording on top and the dream below at real speed. The early checkpoints only have the trainer's samples of four seconds, in which the left arm reaches for the red X and the scene dissolves or the pieces blur, while 68k and 144k are longer replays of another validation episode that follow the pick, the handover and the place.</figcaption>
       </figure>
     </div>
   </div>
@@ -164,26 +165,26 @@
 
     <h3 class="first">Replay</h3>
     <div class="prose">
-      <p>Given four real frames and the recorded actions, the model dreams 20 seconds to compare with what really happened. On recordings it never saw, the joint state is still within 0.026 of the real one after 20 seconds, against 0.75 for repeating the last frame. The overhead view is the exception, because the <span class="c-heldout">held-out</span> recordings were made in a slightly different-looking setup and the dream redraws the far edge of the table the way it looks in the training data.</p>
+      <p>Given four real frames and the recorded actions, the model dreams 20 seconds that can be compared with what really happened, and even on recordings it never saw, the joint state is still within 0.026 of the real one after 20 seconds, against 0.75 for repeating the last frame. The overhead view is the exception, because the <span class="c-heldout">held out</span> recordings were made in a setup that looks slightly different, and the dream redraws the far edge of the table the way it looks in the training data.</p>
     </div>
 
     <figure class="fig" id="fig-replay" data-fig="replay" data-full="assets/img/replay.png">
       <div class="fig-stage">
-        <noscript><img src="assets/img/replay.png" alt="Replay error over 20 seconds for the top camera, both wrists and the joint state, validation and held-out, against the repeat-last-frame baseline."></noscript>
+        <noscript><img src="assets/img/replay.png" alt="Replay error over 20 seconds for the top camera, both wrists and the joint state, validation and held out, against a baseline that repeats the last frame."></noscript>
       </div>
-      <figcaption>Error of the dream against the real recording over 20 seconds, on the 66 red-X <span class="c-val">validation</span> episodes and the 34 <span class="c-heldout">held-out</span> X-VLA recordings. Dotted lines are the repeat-last-frame baseline.</figcaption>
+      <figcaption>The error of the dream against the real recording over 20 seconds, on the 66 red X <span class="c-val">validation</span> episodes and the 34 <span class="c-heldout">held out</span> X-VLA recordings, with dotted lines for repeating the last frame.</figcaption>
     </figure>
 
     <figure class="fig" data-fig="ex_replay_episodes">
       <div class="fig-stage">
-        <noscript><img src="assets/img/ex_replay_episodes.png" alt="Replay error of every episode over 20 seconds, for validation and held-out recordings, with medians and the repeat-last-frame baseline."></noscript>
+        <noscript><img src="assets/img/ex_replay_episodes.png" alt="Replay error of every episode over 20 seconds, for validation and held out recordings, with medians and a baseline that repeats the last frame."></noscript>
       </div>
-      <figcaption>Error over 20 s of dreaming, per episode, against a baseline that repeats the last real frame; lower is better. On the held-out recordings the joint state still wins and the left wrist wins on 31 of 34, while the overhead view loses on every one of them at 5 seconds, so it is a consistent shift and not a few bad episodes.</figcaption>
+      <figcaption>The error of every episode over 20 s of dreaming, against a baseline that repeats the last real frame (lower is better). On the held out recordings the joint state still wins and the left wrist wins on 31 of 34, while the overhead view loses on every one of them at 5 seconds, so it is a consistent shift and not a few bad episodes.</figcaption>
     </figure>
 
     <h3>The policy in the dream</h3>
     <div class="prose">
-      <p>The capstone's <span class="c-policy">X-VLA</span> ran unmodified in 30 one-minute dreams covering all nine squares. It reaches for the right piece, grasps it, often hands it over and completes the full task in 4. A half-trained world model did worse, so more world-model training helped (who would have thought?).</p>
+      <p>I ran the capstone's <span class="c-policy">X-VLA</span> unmodified in 30 dreams of one minute each covering all nine squares, where it reaches for the right piece, grasps it, often hands it over and completes the full task in 4. A half trained world model did worse, so training the world model longer helped (who would have thought?).</p>
     </div>
     <div class="side side-wide">
       <div>
@@ -196,27 +197,27 @@
             <tr><td class="c-dream">Dream</td><td>30</td><td>13/30</td><td>8/13</td><td>4/8</td><td>4/30</td></tr>
           </tbody>
         </table>
-        <p class="tcap">Handover is counted out of picks and place out of handovers. Ablations are in Table II of the report.</p>
+        <p class="tcap">Handover is counted out of picks and place out of handovers, and the ablations are in Table II of the report.</p>
         <figure class="clip in-col versus">
           <div class="clip-media">
             <video data-autoplay muted loop playsinline preload="none" src="assets/video/real-vs-dream-1263.mp4" data-poster="assets/video/real-vs-dream-1263.jpg" width="648" height="296" aria-label="X-VLA from the same start on the real robot (left) and in the dream (right), at real speed"></video>
             <span class="chip real top">Real robot</span>
             <span class="chip dream top vs-right">Dream</span>
           </div>
-          <figcaption>Unlike the replays above, here X-VLA chooses the actions in both, on the real robot (left) and in the dream (right), from the same four frames of <span class="c-heldout">held-out</span> start 1263 with the target on the middle-right square. It plays at real speed and ends with the real recording after 44 seconds, by which time the dream has placed the piece.</figcaption>
+          <figcaption>Unlike the replays above, here X-VLA chooses the actions in both, on the real robot (left) and in the dream (right), from the same four frames of <span class="c-heldout">held out</span> start 1263 with the target on the middle right square. It plays at real speed and ends with the real recording after 44 seconds, by which time the dream has placed the piece.</figcaption>
         </figure>
       </div>
       <figure class="fig" id="fig-stages" data-fig="stages_viewswap" data-full="assets/img/stages_viewswap.png">
         <div class="fig-stage">
           <noscript><img src="assets/img/stages_viewswap.png" alt="Stage success for the real robot and the dream with 95 percent intervals, and the increase in X-VLA action error when real inputs are replaced by dreamed ones."></noscript>
         </div>
-        <figcaption>Top: success at each stage, with 95% confidence intervals. Bottom: how much worse X-VLA's actions get when one of its real inputs is swapped for the dreamed one. The wrist views matter most, the overhead view hardly at all.</figcaption>
+        <figcaption>The top shows success at each stage with 95% confidence intervals and the bottom how much worse X-VLA's actions get when one of its real inputs is swapped for the dreamed one, where the wrist views matter most and the overhead view hardly at all.</figcaption>
       </figure>
     </div>
 
     <h3>Where it breaks</h3>
     <div class="prose">
-      <p>Objects, not arms, are the hard part, because the model remembers only four frames and a piece hidden by a gripper can vanish. The most common failure is arms that never leave the rest pose, and once parked the policy almost never starts again. The four clips play at 2&times; speed.</p>
+      <p>The hard part is the objects and not the arms, because the model remembers only four frames, so a piece hidden by a gripper can vanish. The most common failure is arms that never leave the rest pose, and once they are parked the policy almost never starts again, and all four clips below play at 2&times; speed.</p>
     </div>
     <div class="clip-grid">
       <figure class="clip">
@@ -239,7 +240,7 @@
           <span class="chip speed">2&times;</span>
         </div>
         <div class="views"><span>Overhead</span><span>Left wrist</span><span>Right wrist</span><span></span></div>
-        <figcaption>The arms never leave the rest pose, which happened in 10 of 30 dreams. The red X disappears from its holder and the right wrist view turns to texture, while the overhead view stays clean.</figcaption>
+        <figcaption>The arms never leave the rest pose, which happened in 10 of 30 dreams, and the red X disappears from its holder and the right wrist view turns to texture while the overhead view stays clean.</figcaption>
       </figure>
       <figure class="clip">
         <h4 class="clip-title">It takes the blue O instead of the red X</h4>
@@ -250,7 +251,7 @@
           <span class="chip speed">2&times;</span>
         </div>
         <div class="views"><span>Overhead</span><span>Left wrist</span><span>Right wrist</span><span></span></div>
-        <figcaption>The gripper picks the wrong piece, and the left wrist view draws a red, board-like pattern that the overhead view does not show.</figcaption>
+        <figcaption>The gripper picks the wrong piece, and the left wrist view draws a red pattern that looks like the board, which the overhead view does not show.</figcaption>
       </figure>
       <figure class="clip">
         <h4 class="clip-title">The X breaks up before the handover</h4>
@@ -261,7 +262,7 @@
           <span class="chip speed">2&times;</span>
         </div>
         <div class="views"><span>Overhead</span><span>Left wrist</span><span>Right wrist</span><span></span></div>
-        <figcaption>The pick works, then the X shrinks and fades before it reaches the other arm.</figcaption>
+        <figcaption>The pick works, but then the X shrinks and fades before it reaches the other arm.</figcaption>
       </figure>
     </div>
   </div>
@@ -272,7 +273,7 @@
   <div class="wrap">
     <h2>Conclusion</h2>
     <div class="prose">
-      <p>With about ten hours of capstone data and one GPU, a world model trained from scratch learns the arms almost perfectly, and the small pieces are its weak point, because a piece a few latent cells wide has to survive contact and a handover with only four frames of memory. X-VLA completes the full task in 4 of 30 dreams (2 of 15, against 5 of 15 on the real robot), and since I did not expect it to pick up a piece and hand it over inside generated video at all, I came away impressed. A small video world model trained from scratch on about ten hours of data is already enough to run a real policy in closed loop and see how it behaves, even if it cannot yet measure how good that policy is. Next, the other capstone policies, starting with &pi;0.5 and SmolVLA, and newly trained ones such as VLA-JEPA go into the same arena, and the details are in the <a href="assets/Dream_Arena_Report.pdf" target="_blank" rel="noopener">report</a>.</p>
+      <p>With about ten hours of capstone data and one GPU, a world model trained from scratch learns the arms almost perfectly, while the small pieces are its weak point because a piece a few latent cells wide has to survive contact and a handover with only four frames of memory. X-VLA completes the full task in 4 of 30 dreams (2 of 15, against 5 of 15 on the real robot), and since I did not expect it to pick up a piece and hand it over inside generated video at all, I came away impressed, because a model this small is already enough to run a real policy in closed loop and see how it behaves, even if it cannot yet measure how good that policy is. Next, the other capstone policies, starting with &pi;0.5 and SmolVLA, and newly trained ones such as VLA-JEPA go into the same arena, and the details are in the <a href="assets/Dream_Arena_Report.pdf" target="_blank" rel="noopener">report</a>.</p>
     </div>
   </div>
 </section>
@@ -281,7 +282,7 @@
 <section class="sec" id="more">
   <div class="wrap">
     <h2>More</h2>
-    <p class="lede">Extra material from the same experiments, for anyone who wants to keep scrolling.</p>
+    <p class="lede">These are extra results from the same experiments, for anyone who wants to keep scrolling.</p>
 
     <div class="gal" style="grid-template-columns: minmax(0, 0.562fr) minmax(0, 1.806fr)">
       <figure class="clip narrow portrait">
@@ -290,15 +291,15 @@
           <video data-autoplay muted loop playsinline preload="none" src="assets/video/real-xvla-lowlight.mp4" data-poster="assets/video/real-xvla-lowlight.jpg" width="480" height="854" aria-label="X-VLA rollout on the real robot in low light, filmed from the side"></video>
           <span class="chip real top">Real</span>
         </div>
-        <figcaption>X-VLA on Mimic during my capstone, filmed from the side in low light, lit only by a phone flashlight. Two of my teammates, Mathias and Nathanael, make an appearance and say hi to the camera. For more, see the <a href="https://the-mimic-robotics.github.io/" target="_blank" rel="noopener">capstone site</a>.</figcaption>
+        <figcaption>This is X-VLA on Mimic during my capstone, filmed from the side in low light with only a phone flashlight, and two of my teammates, Mathias and Nathanael, make an appearance to say hi to the camera. There is more on the <a href="https://the-mimic-robotics.github.io/" target="_blank" rel="noopener">capstone site</a>.</figcaption>
       </figure>
       <figure class="clip">
         <h3>All nine squares</h3>
         <div class="clip-media">
-          <video data-autoplay muted loop playsinline preload="none" src="assets/video/nine-squares-68k.mp4" data-poster="assets/video/nine-squares-68k.jpg" width="968" height="536" aria-label="Nine closed-loop dreams, one per target square, overhead view, at double speed"></video>
+          <video data-autoplay muted loop playsinline preload="none" src="assets/video/nine-squares-68k.mp4" data-poster="assets/video/nine-squares-68k.jpg" width="968" height="536" aria-label="Nine closed loop dreams, one per target square, overhead view, at double speed"></video>
           <span class="chip speed">2&times;</span>
         </div>
-        <figcaption>Nine 30-second dreams with the world model at 68k steps, one per target square and laid out like the board, at 2&times; speed. Two picks, two handovers and no placement.</figcaption>
+        <figcaption>Nine dreams of 30 seconds with the world model at 68k steps, one per target square and laid out like the board at 2&times; speed, which between them have two picks and two handovers but no placement.</figcaption>
       </figure>
     </div>
 
@@ -309,7 +310,7 @@
           <video data-autoplay muted loop playsinline preload="none" src="assets/video/same-start-1205-six-settings.mp4" data-poster="assets/video/same-start-1205-six-settings.jpg" width="968" height="356" aria-label="The same start dreamed under six settings, at double speed"></video>
           <span class="chip speed">2&times;</span>
         </div>
-        <figcaption>One start under the reference setting and five ablations, at 2&times; speed. X-VLA samples its actions without a fixed seed, so the dreams drift apart.</figcaption>
+        <figcaption>One start dreamed under the reference setting and five ablations at 2&times; speed, and since X-VLA samples its actions without a fixed seed, the dreams drift apart.</figcaption>
       </figure>
       <figure class="clip">
         <h3>A second policy in the loop</h3>
@@ -318,7 +319,7 @@
           <span class="chip dream top">Dream, VLA-JEPA</span>
           <span class="chip heldout row2">Recorded</span>
         </div>
-        <figcaption>Work I have started: VLA-JEPA, the policy this project first set out to train, in the same dream. Its action head has not seen Mimic data yet, so this is only a first look.</figcaption>
+        <figcaption>This is work I have started on VLA-JEPA, the policy this project first set out to train, running in the same dream, and since its action head has not seen Mimic data yet, it is only a first look.</figcaption>
       </figure>
     </div>
 
@@ -328,7 +329,7 @@
         <div class="fig-stage">
           <noscript><img src="assets/img/ex_tokenizer.png" alt="Board sharpness against latent size for several image tokenizers."></noscript>
         </div>
-        <figcaption>Image tokenizers compared on frames of the board before the model was built. The 4-channel ones smear the thin red X into a blob, and Cosmos CI8x8 was the sharpest of the 16-channel ones.</figcaption>
+        <figcaption>Before building the model I compared image tokenizers on frames of the board, and the ones with 4 channels smear the thin red X into a blob, while Cosmos CI8x8 was the sharpest of the ones with 16 channels.</figcaption>
       </figure>
       <figure class="clip">
         <h3>The first model</h3>
@@ -337,7 +338,7 @@
           <span class="chip real top">Real</span>
           <span class="chip dream v0-row2">Dream, v0</span>
         </div>
-        <figcaption>An earlier version, trained on a single RTX 5070 at a slightly lower resolution, dreaming a four-second validation clip with the recorded actions, at real speed.</figcaption>
+        <figcaption>This is an earlier version, trained on a single RTX 5070 at a slightly lower resolution, dreaming a validation clip of four seconds with the recorded actions at real speed.</figcaption>
       </figure>
     </div>
 
@@ -352,26 +353,18 @@
       <figure class="fig fig-static narrow">
         <h3>When a dreamed input costs the policy</h3>
         <img src="assets/img/extra-viewswap-over-time.webp" width="1035" height="799" loading="lazy" decoding="async" data-zoom alt="Extra X-VLA action error by time into the replay when one input is dreamed.">
-        <figcaption>The view-swap test by time into the replay, over the 34 held-out recordings. After two seconds the left wrist leads the cost.</figcaption>
+        <figcaption>This is the view swap test split by time into the replay, over the 34 held out recordings, and after two seconds the left wrist leads the cost.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ======================================================= CITE -->
-<section class="sec" id="cite">
+<!-- ======================================================= THANKS -->
+<section class="sec thanks" id="thanks">
   <div class="wrap">
-    <h2>Citation</h2>
-    <div class="bib-wrap">
-<pre class="bib" id="bibtex">@misc{patel2026dreamarena,
-  title        = {Dream Arena: Evaluating a Robot Policy Inside a Small World Model Trained From Scratch},
-  author       = {Patel, Achal},
-  year         = {2026},
-  howpublished = {Course project, COMP 765: World Models for Robotic Decision Making and Control, McGill University},
-  note         = {Fall 2026},
-  url          = {https://ac-pate.github.io/Dream-Arena/}
-}</pre>
-      <button class="copy-btn" type="button" data-copy="bibtex">Copy</button>
+    <h2>Acknowledgements</h2>
+    <div class="prose">
+      <p>Special thanks to my capstone teammates Mathias Desrochers, Nathanael Eric McCooeye, David Mitry Thomas, Batyrkhan Aliyev and Ali Eid, with whom I built Mimic and trained X-VLA, and to everyone who teleoperated the robot to collect the demonstrations, because the ten hours of data behind every dream on this page are theirs. Thanks also to COMP 765 at McGill for the room to try an idea like this one. The real robot video on this page is from the <a href="https://the-mimic-robotics.github.io/" target="_blank" rel="noopener">capstone site</a>.</p>
     </div>
 
     <ul class="link-list">
@@ -387,21 +380,11 @@
   </div>
 </section>
 
-<!-- ======================================================= THANKS -->
-<section class="sec thanks" id="thanks">
-  <div class="wrap">
-    <h2>Acknowledgements</h2>
-    <div class="prose">
-      <p>Special thanks to my capstone teammates Mathias Desrochers, Nathanael Eric McCooeye, David Mitry Thomas, Batyrkhan Aliyev and Ali Eid, with whom I built Mimic and trained X-VLA, and to everyone who teleoperated the robot to collect the demonstrations, because the ten hours of data behind every dream on this page are theirs. Thanks also to COMP 765 at McGill for the room to try an idea like this one. The real-robot video on this page is from the <a href="https://the-mimic-robotics.github.io/" target="_blank" rel="noopener">capstone site</a>.</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
+<script src="js/intro.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/figures.js" defer></script>
 <script src="js/arch.js" defer></script>
-<script src="js/intro.js" defer></script>
 </body>
 </html>
