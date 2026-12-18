@@ -56,6 +56,27 @@
     else reconcile();
   });
 
+  // ---------- task line under a clip: the part of the task playing now is lit ----------
+  // data-at holds the clip time (s) at which each part starts; the last part stays lit until the loop restarts
+  Array.prototype.slice.call(document.querySelectorAll(".clip-steps[data-at]")).forEach(function (line) {
+    var fig = line.closest && line.closest("figure");
+    var vid = fig && fig.querySelector("video");
+    var parts = Array.prototype.slice.call(line.querySelectorAll("span"));
+    var at = line.getAttribute("data-at").trim().split(/\s+/).map(parseFloat);
+    if (!vid || parts.length !== at.length) return;
+    var cur = -1;
+    function update() {
+      var t = vid.currentTime || 0, i = 0;
+      while (i + 1 < at.length && t >= at[i + 1]) i++;
+      if (i === cur) return;
+      cur = i;
+      parts.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    }
+    vid.addEventListener("timeupdate", update);
+    vid.addEventListener("seeked", update);
+    update();
+  });
+
   // ---------- nav: highlight current section ----------
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
   var byId = {};
