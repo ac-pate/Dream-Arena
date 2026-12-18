@@ -1,0 +1,510 @@
+% Dream Arena -- COMP 765 (Fall 2026) final project report
+% Build: latexmk -pdf main.tex      Figures: python make_figures.py
+% Numbers: results/RESULTS.md (each one names its source file there).
+% Robot hardware facts: the capstone report (patel2026mimic).
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{float}
+\graphicspath{{figures/}}
+\pagestyle{plain}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{Dream Arena: Evaluating a Robot Policy Inside\\a Small World Model Trained From Scratch}
+
+\author{\IEEEauthorblockN{Achal Patel}
+\IEEEauthorblockA{COMP 765: World Models for Robotic Decision Making and Control, McGill University, Fall 2026}}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+An action-conditioned video world model of a low-cost bimanual robot was trained from scratch so that a
+vision-language-action (VLA) policy could be deployed inside it, with the generated video, the ``dream'',
+taking the place of the cameras. The approach follows Ctrl-World~\cite{guo2025ctrlworld}, but with about 75
+times less data and a 9 times smaller model, trained on a single GPU. The model follows recorded actions well for 20 seconds, and the policy, acting only on the dreamed video, successfully completes the early stages of
+the task. The full task, however, is completed in only 4 of 30 dreamed trials (2 of 15, for comparison with
+the 15 real-robot trials, of which 5 succeeded). The arm motion is learned accurately even on recordings the model never saw, whereas the small pieces
+being handled are the weak point of the dream, and noise added to the past frames during training proves
+essential, since without it every dream collapses within seconds.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+The robot used in this project, \emph{Mimic}, is a low-cost bimanual mobile manipulation platform that was
+built during my undergraduate capstone project~\cite{patel2026mimic} to benchmark various vision-language-action
+(VLA) policies. To that end,
+tic-tac-toe was chosen as the task, in which the robot finds a piece on its own, hands it from one arm to the
+other and places it on a named square of the board.
+
+Given the open-ended nature of the course project, I wanted to showcase a live demo on this robot, and my
+original plan was to train one more policy, VLA-JEPA~\cite{sun2026vlajepa}, since JEPA-style models are a very
+active topic and I wanted hands-on experience with them. The plan could not be carried out, because within a
+day of starting the project the robot's onboard computer burned out its CPU and stopped booting, and without it
+even a newly trained policy could not have been demonstrated.
+
+This brought me back to an idea from the capstone. By the end of it I had realised how difficult it is to train
+a VLA policy, especially with all the fine-tuning and the hours spent testing it in real-world deployments,
+just sitting there to see whether the robot would do something, and how gruelling that was. So when I started
+reading about world models, I was curious about plugging one into that evaluation step, so that instead of
+sitting through every trial and watching whether the robot did what it was supposed to do, the policy could
+be tested in a simulator. Unlike a simulator built by hand in Isaac Sim, which takes a lot of work to set up,
+a world model is learned from the data the robot itself collects, so it is also dynamic and predicts what
+happens next from that data.
+
+Using a world model as a simulator had always been an idea I wanted to test, and the burned-out computer
+left me no choice. I am usually hardware first, and simulation has always been my means of getting to
+the hardware, but with the real robot unavailable, simulation it had to be. Since trained policies already
+existed, I wondered whether one of them could be deployed inside a world model that acts as its
+simulator, and with several capstone policies and the data at hand, it made sense to squeeze more out of the
+large amount of good-quality robot data that had been collected.
+
+The question posed here is therefore \emph{can a learned world model stand in for the robot}, or rather, how
+good a stand-in can it be? It will not be the same, but how close it comes is the interesting part. About ten
+hours of recorded data were available, enough for one specific task, and given the short deadline this was the
+best bet. To test this, I wrote a small world model from scratch rather than adapting an existing one
+(Section~\ref{sec:bg} explains why), and where it breaks turned out to be as interesting as where it works.
+As the capstone had also left other trained policies, such as SmolVLA and $\pi_{0.5}$, waiting for a robot
+to run on, I named the whole thing \emph{Dream Arena}, a place where VLA policies can be pitted against each
+other without the robot ever being switched on.
+
+The project asks three questions. (1) Does a small world model trained from scratch learn the robot's dynamics
+well enough to follow recorded actions? (2) Can a real policy act inside it, and does it behave as it does on
+the real robot? (3) As a dream grows longer, what breaks first, the arms, the objects or the camera views? The
+hypothesis was that the arm motion would be learned easily, since it is fully determined by the actions, and
+that the small objects, in contrast, would be the weak point.
+
+% ---------------------------------------------------------------- Fig: overview
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{arch.png}
+\caption{Overview of Dream Arena. Trained on offline robot data, the world model predicts the next camera
+frames and joint state from the last four steps and the action. Fed its own predictions, it produces a dream,
+on which the frozen X-VLA policy acts. The real robot is never used.}
+\label{fig:arch}
+\end{figure*}
+
+% =====================================================================
+\section{Background}
+\label{sec:bg}
+
+\textbf{World models for policy evaluation.} During the literature review I came across
+\emph{Ctrl-World}~\cite{guo2025ctrlworld}, which does exactly this and is the main reference for this work. It
+is a video diffusion world model that predicts two external views and a wrist view at once, conditioned on the
+robot's actions and on seven past frames spread over several seconds. A VLA policy of the $\pi_0$ family is
+run in a loop with it, so that the policy sees generated frames and outputs actions while the model generates
+what happens next, and the authors show that success measured inside the model follows success on the real
+robot. Its code was not used, for two reasons. First, the model has about 1.5 billion parameters, starts from
+a pretrained video model and was trained on 16 H100 GPUs with 95,599 single-arm episodes of many tasks from
+DROID, so adapting it to a two-arm, three-camera robot would have been difficult and well beyond the compute
+available. Second, the goal of this class project was to find out what it takes to build
+such a model, so I wanted to build a whole model rather than just run one.
+\emph{WorldGym}~\cite{quevedo2025worldgym} makes the same argument with a single-view world model trained on
+several Open-X Embodiment datasets and started from one real frame, where success in the generated video is
+decided by a vision-language model rather than by a person.
+
+\textbf{Drift.} A known problem with this loop is drift, the build-up of errors when a model trained on real frames is
+fed its own slightly wrong frames.
+\emph{GameNGen}~\cite{valevski2025gamengen} showed that adding noise to the past frames during training removes
+much of this problem, and the same idea is used here.
+
+\textbf{Relation to the course material.} Dreamer~\cite{hafner2025dreamerv3} and
+TD-MPC~\cite{hansen2022tdmpc} learn a compact latent model with a reward head to learn or plan behaviour, and
+never need to produce good images. Here there is no reward and no planning and the policy is fixed, while good
+images are exactly what is needed, so these methods are not suitable.
+
+% =====================================================================
+\section{Method}
+
+The system has three parts (Fig.~\ref{fig:arch}), the offline data, the world model and the policy loop.
+
+\subsection{Robot platform}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{mimic_robot.png}
+\caption{Mimic~\cite{patel2026mimic}. Left: the robot at its task table, with the overhead camera on its
+boom. Right: CAD model with (1) the SO-101 leader and follower arms, (2) the mecanum base, (3) the wrist
+cameras and (4) the onboard computer.}
+\label{fig:mimic}
+\end{figure}
+
+In Mimic (Fig.~\ref{fig:mimic}), two LeRobot SO-101 follower arms, 3D-printed 5-joint arms with a gripper, are
+mounted on an aluminium frame above a mecanum-wheel omnidirectional base~\cite{patel2026mimic}.
+Demonstrations were collected by teleoperation. Three RGB cameras are used, one on each wrist
+($640\times480$) and a wide-angle ZED~2 stereo camera mounted on the head and looking down at the table, of
+which a single lens ($1280\times720$) is used. The action is a
+15-dimensional vector made of five joint targets and a gripper command per arm plus three base velocities. The
+task is set on a $150\times75$~cm wooden table, and while the teleoperation demonstrations were recorded at
+30~Hz, the policy acts at 15~Hz, so everything is resampled to 15~Hz for this work. On the robot, the policy
+ran on the onboard computer, which had an RTX 5070~Ti. The red X and blue O pieces start in a piece zone.
+
+\subsection{Data}
+All data comes from the capstone and is stored in the LeRobot v3 dataset format~\cite{cadene2026lerobot}
+(Fig.~\ref{fig:data}). It contains 1,242 human teleoperation episodes and 34 recordings of X-VLA running on
+the real robot, failures included, which gives 1,276 episodes, 10.5~h and 569,577 steps from 35 recording
+sessions. Each step has the three camera views (overhead, left wrist, right wrist), the 15-number joint state
+and the 15-number action. For this specific task the data collection was designed so that the base did not
+have to move, so the policy effectively controls only 12 numbers.
+
+The 34 policy recordings were held out completely, because they are the closest available example of what a
+policy does on the robot. A further 93 teleoperation episodes (0.73~h, drawn evenly from every session and
+target square) were kept for validation, leaving 1,149 episodes (9.40~h, of which 818 red X and 331 blue O)
+for training. For the demo, the best-performing policy, X-VLA, turned out to be \textbf{trained only on the
+red-X data}, as the blue-O data was sparse, so every closed-loop test uses red-X tasks for comparability. Two
+data problems were fixed first, as the overhead videos of the teleoperation sets had red and blue swapped, and
+some episodes had more video frames than actions and were dropped.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{data.png}
+\caption{The dataset. (a) The three views predicted by the model. (b) Episodes by source and split. (c)
+Episodes per target square of the board (199 episodes have no single target square).}
+\label{fig:data}
+\end{figure*}
+
+\subsection{World model}
+\label{sec:wm}
+
+\textbf{Tokenizer.} Images are first compressed by NVIDIA's frozen Cosmos tokenizer~\cite{nvidia2025cosmos}
+(CI8x8), an autoencoder that turns each image into a grid 8 times smaller per side, where each cell is a vector
+of 16 numbers, also known as latents, which can be decoded back into an image. The model works only on latents, never on pixels. The overhead view is used at $176\times320$ pixels (latent $22\times40$) and the
+wrist views at $128\times176$ (latent $16\times22$). Tests made before building the model showed that tokenizers with 4 latent channels, such as Stable
+Diffusion's, turn the thin red X into a blob, whereas the 16-channel ones keep it, with Cosmos CI8x8 the
+sharpest of those tried (Appendix, Fig.~\ref{fig:tokenizer}).
+
+\textbf{Network.} The model is a diffusion transformer~\cite{peebles2023dit}, a transformer trained to turn
+noise into data. Each $2\times2$ block of latent cells (a latent patch) becomes one token, which gives 396
+tokens per time step over the three views. The model reads the last four steps of all three views together
+with the joint states and actions and predicts the next step, about 2,000 tokens in total, with full attention
+across views and time. It has 16 layers of width 768 with 12 attention heads (about 174M parameters). The
+latest action, the noise level of the past frames and the flow time (below) condition every layer through
+AdaLN, which scales and shifts its normalised activations. A small additional output, trained with a Huber
+loss (a squared error that turns linear for large errors), predicts the change in the joint state, because
+X-VLA takes the state as an input. The model runs at 15~Hz, and its action for one step is the two 30~Hz commands sent during that step, joined into 30 numbers; a 15~Hz command, including every X-VLA action in the dream, is simply repeated.
+
+\textbf{Training objective and sampling.} The model is trained with flow
+matching~\cite{lipman2023flowmatching}, so it learns a velocity that leads from random noise towards the true
+next latents. To generate a frame, the sampler starts from pure noise and follows the predicted velocity in 8
+Euler steps, using EMA weights (a running average of the weights over training).
+
+\textbf{Context noise.} During training, a random amount of noise $s\sim U(0,0.7)$ is mixed into the four past
+latents, $(1-s)x+s\epsilon$, and the model is told $s$, following GameNGen rather than Ctrl-World. The model therefore learns not to trust its context blindly, which is what keeps long
+dreams from drifting, and at test time a small fixed amount, $s=0.1$, is used.
+
+\textbf{Training.} The model was trained with AdamW at learning rate $10^{-4}$ (2,000 warm-up steps, then
+cosine decay) and batch 64 for 150,000 steps (9.6M samples), which is about 19 passes over the data, on a
+single A100 with 80~GB of VRAM in about 2 days. A short dream on validation episodes was run every few thousand
+steps, and the checkpoint with the best score (step 144,000) is used everywhere. As the curves in
+Fig.~\ref{fig:train} show, the model passes the repeat-last-frame baseline at 2~s after about 20,000 steps and
+keeps improving slowly. Before this run, four short runs of about 1M samples each were used to choose the
+number of past frames and the noise range, and since their differences were about as large as the gap between
+two seeds of the same setting (image error 0.287 and 0.263 after 64 dreamed steps), I kept four frames (cheaper than eight)
+and the wider noise range (at least as good, and the safer choice for long dreams).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{training.png}
+\caption{Training of the final model. In (b) the dotted lines are the repeat-last-frame baseline. These
+periodic dreams last at most 64 steps (4.3~s) and use context noise 0, unlike the 0.1 used elsewhere.}
+\label{fig:train}
+\end{figure*}
+
+\subsection{Policy in the dream}
+\label{sec:policy}
+The policy is the X-VLA~\cite{zheng2026xvla} checkpoint trained during the capstone (80,000 training steps);
+it is not modified. As on the robot, it outputs an action chunk, a sequence of the next 32 actions at 15~Hz (2.1~s), and all 32 are executed before it is asked again~\cite{patel2026mimic}. A dream starts from the first
+four real frames of a recorded episode. From then on, X-VLA receives only generated images and predicted joint
+states, the world model plays its 32 actions, and the loop repeats. Two rollout modes are used, namely
+\emph{replay} (open loop), in which the recorded actions of an episode are fed to the model so that the dream
+can be compared with the real video frame by frame, and \emph{closed loop}, in which the actions come from the
+policy, so the dream is free to go wherever the policy takes it. A 60~s dream takes about four
+minutes to generate.
+
+\textbf{How closed-loop success is judged.} Thirty closed-loop trials were run, and I judged success by
+watching the dream videos. Before that, a screening step checked the joint states produced in the dream, and a
+dream in which the arms never left the rest pose was counted as a failure without being watched, which saved
+time on trials that were never going to move. A \emph{pick} or a \emph{handover} counts only if the piece is
+actually seen in the gripper that should hold it.
+
+A \emph{place} is harder to see, because the dreamed board is often redrawn, so it is judged by watching with
+the dreamed joint states as supporting tooling, which locates when and over which square the gripper let go.
+The placing gripper must close on the piece, hold it for at least 1~s and open again, and the arm pose at
+release is matched to the nearest poses from 657 real demonstrations with known squares. This rule picks the
+correct square in 96\% of demonstrations left out of the matching set, and in 86\% when a whole recording
+session is left out, and it shows where the policy \emph{let go}, not where the dreamed piece landed.
+
+% =====================================================================
+\section{Experiments and Results}
+
+Three tests were run on the final model, with image error measured by Learned Perceptual Image Patch
+Similarity (LPIPS)~\cite{zhang2018lpips}, a distance between deep-network features that agrees well with
+human judgements (0 means identical). Every result is compared with the simplest possible baseline, \emph{repeating the last real frame
+forever}, because a model that cannot beat it has learned nothing useful.
+
+\subsection{Test 1: Does the dream follow recorded actions?}
+
+The model is started from four real frames, given the actions that were actually recorded, and its 20~s dream
+is compared with the real video (Fig.~\ref{fig:replay}, Table~\ref{tab:replay}, and one example in
+Fig.~\ref{fig:replayframes}). The validation part uses the 66 red-X episodes of the validation split, since the
+other 27 are blue O, which X-VLA never saw, and 51 of them last the full 20~s.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{replay.png}
+\caption{Replay test: error of the dream against the real recording over 20~s, on the 66 red-X validation episodes and on the 34 held-out X-VLA recordings. Dotted lines show the repeat-last-frame baseline.}
+\label{fig:replay}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{replay_frames.png}
+\caption{Replay of one validation episode with the recorded actions: real video (top) and dream (bottom), each
+showing overhead, left wrist and right wrist.}
+\label{fig:replayframes}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Replay test: error of the dream / error of the repeat-last-frame baseline.}
+\label{tab:replay}
+\scriptsize
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Validation (66)} & \multicolumn{2}{c}{Held-out X-VLA (34)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & 5 s & 20 s & 5 s & 20 s \\
+\midrule
+Overhead & 0.045 / 0.120 & 0.100 / 0.241 & 0.302 / 0.072$^{\dagger}$ & 0.342 / 0.180$^{\dagger}$ \\
+Left wrist & 0.217 / 0.427 & 0.225 / 0.427 & 0.199 / 0.352 & 0.286 / 0.428 \\
+Right wrist & 0.075 / 0.254 & 0.269 / 0.477 & 0.145 / 0.188 & 0.368 / 0.415 \\
+Joint state & 0.010 / 0.514 & 0.017 / 0.910 & 0.018 / 0.339 & 0.026 / 0.746 \\
+\bottomrule
+\end{tabular*}
+
+\vspace{3pt}
+\parbox{\columnwidth}{\scriptsize\raggedright Each cell is dream error / repeat-last-frame error after 5 or
+20~s of the same recorded actions (LPIPS for cameras, normalised position error for the joint state; lower is
+better). $\dagger$ The only cells where the model loses to the baseline.}
+\end{table}
+
+The \emph{joint state is tracked closely} even on recordings the model never saw (an error of 0.026 after
+20~s, against 0.75 for the baseline), so the effect of the actions has been learned. On validation episodes
+every camera beats the baseline at every horizon, and in Fig.~\ref{fig:replayframes} the arms stay in step for
+all 19~s while the pieces go wrong first.
+
+\textbf{On the held-out policy recordings the wrist views still beat the baseline but the overhead view does
+not}, and its error is high from the first second (Fig.~\ref{fig:topshift}). The arms and the board are in the
+right place, but the dream redraws the far edge of the table the way it looks in the training data, whereas
+the held-out recordings were made in a slightly different-looking setup. As the error is there from step one
+and then grows slowly, this points to appearance rather than dynamics, although it has not been verified, and
+Test~3 shows that it matters less than the number suggests.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{topshift.png}
+\caption{Held-out recording, overhead view after 1~s. The dream redraws the table's far edge.}
+\label{fig:topshift}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{compare.png}
+\caption{X-VLA on the real robot (top) and in the dream (bottom), from the same starting frames; in the dream
+every frame is generated. Each panel shows the overhead view above the two wrist views, and frames are matched
+by stage, not by time. The dream goes through the same stages, but the right wrist view degrades (marked).}
+\label{fig:compare}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\columnwidth]{stages_viewswap.png}
+\caption{(a) Stage success with 95\% Wilson intervals. (b) Increase in X-VLA's action error when real inputs are replaced by dreamed ones.}
+\label{fig:stages}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{failures.png}
+\caption{Typical failures in closed-loop dreams, marked in yellow. (a) Without context noise the dream collapses within seconds. (b) A wrist view degrades while the overhead view
+stays clean. (c) The left wrist view draws a board-like red pattern where the overhead view shows a piece at the
+gripper. (d) The piece shrinks and fades before the handover.}
+\label{fig:fail}
+\end{figure*}
+
+\subsection{Test 2: Can the policy do the task in the dream?}
+
+X-VLA was run in closed loop for 30 dreamed trials of 60~s covering all nine squares (a 120~s pilot showed the
+arms at rest by about 35~s) and compared with the 15 real-robot trials of the capstone~\cite{patel2026mimic}.
+Fig.~\ref{fig:compare} shows a real run next to a dream from the same four frames, and Table~\ref{tab:closed}
+and Fig.~\ref{fig:stages}(a) give the stage-by-stage numbers with 95\% Wilson (confidence) intervals.
+
+\begin{table}[t]
+\centering
+\caption{Closed-loop stage success (handover out of picks, place out of handovers).}
+\label{tab:closed}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Setting & Trials & Pick & Handover & Place & Full \\
+\midrule
+Real robot~\cite{patel2026mimic} & 15 & 11/15 & 10/11 & 5/10 & 5/15 \\
+\quad 95\% interval (\%) & & 48--89 & 62--98 & 24--76 & 15--58 \\
+Dream, reference & 30 & 13/30 & 8/13 & 4/8 & 4/30 \\
+\quad 95\% interval (\%) & & 27--61 & 36--82 & 22--78 & 5--30 \\
+\midrule
+Context noise 0.2 & 30 & 14/30 & 4/14 & 2/4 & 2/30 \\
+Context noise 0 & 9 & 0/9 & -- & -- & 0/9 \\
+X-VLA at 20k steps & 30 & 12/30 & 7/12 & 5/7 & 5/30 \\
+X-VLA at 60k steps & 30 & 17/30 & 6/17 & 3/6 & 3/30 \\
+X-VLA at 120k steps & 30 & 14/30 & 5/14 & 4/5 & 4/30 \\
+Replan every 16 or 8 actions & 9 each & 1/9 & 0/1 & -- & 0/9 \\
+World model at 68k steps, 30 s & 9 & 2/9 & 2/2 & 0/2 & 0/9 \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\parbox{\columnwidth}{\scriptsize\raggedright Below the line, each row changes one setting of the reference
+(world model at 144k steps, 60~s dreams, context noise 0.1, X-VLA at 80k steps, 32 actions per query).}
+\end{table}
+
+Inside the dream the policy behaves like it does on the robot, reaching for the correct piece, grasping it and
+often handing it over. Success nevertheless drops at every stage, and \textbf{the full task is completed in 4
+of 30 dreams} (2 in 15, against 5 in 15 on the real robot), which, given how dreamlike the generated video is,
+is impressive in itself. One more dream released the piece over the wrong square, which is also encouraging,
+because even the real policy had a tough time placing on the right square. Stages that were not clear at
+first viewing were watched again and decided one way or the other. The half-trained world model (step 68,000)
+did worse (0 of 9, in shorter 30~s dreams), which suggests that more world-model training helped the closed
+loop (who would have thought? {:)}\,).
+
+The failures were (i) arms that never left the rest pose, 10 dreams, all on held-out starts; (ii) an X reached
+but not lifted, 4 dreams; (iii) the blue O taken instead, 2 dreams; (iv) an X that broke apart when grasped,
+1 dream; (v) an X that dissolved, smeared or vanished during the handover, 4 of the 13 picks, plus 1 not
+passed across; and (vi) a piece kept, lost or released over the wrong square after a handover, 4 dreams. The
+views can also disagree (Fig.~\ref{fig:fail}c). With 15 and 30 trials the intervals are wide
+and overlap, so this is a rough comparison and not a calibration.
+
+\textbf{Ablations} (Table~\ref{tab:closed}, lower part). On the same 30 starts, no X-VLA checkpoint differs
+significantly from the 80k one on any stage (exact McNemar test on the paired starts, smallest $p=0.29$), and
+since successes rarely fall on the same start twice and X-VLA's sampling noise was not seeded, most of this
+variation is chance. Context noise 0.2 does not differ significantly from 0.1 either (smallest $p=0.34$),
+whereas asking for new actions more often made things worse, with the arms parking within 2 to 3~s in most
+dreams, for reasons not known (the policy was trained and deployed executing all 32 actions).
+
+\subsection{Test 3: What breaks?}
+
+\textbf{The wrist views matter most.} The 34 held-out recordings were replayed, and at each of 646 policy
+queries one of X-VLA's real inputs was replaced by its dreamed version. The change in its actions was then
+measured as the mean absolute difference over the 32-step chunk, in LeRobot's normalised joint units ($-100$
+to 100 per joint). This error is not zero even with real inputs, because X-VLA samples its actions and the
+``real'' frames have already passed through the tokenizer. Against 3.57 with all real inputs and 5.56 for
+simply holding still, a dreamed left wrist view raises the error to 4.73, over half of the way to having no
+policy at all, whereas a dreamed overhead view or joint state changes almost nothing
+(Fig.~\ref{fig:stages}b), as the policy relies on the wrist views for grasping. Part of this cost is the tokenizer itself, since on five other episodes merely encoding and decoding the
+original images raises X-VLA's action error from 1.77 to 3.43.
+
+\emph{Context noise is also necessary}, because with the test-time noise set to 0 instead of 0.1, all nine
+dreams that were tried collapsed into flat colour within 4 to 11 seconds (Fig.~\ref{fig:fail}a), whereas with
+0.1 or 0.2 the overhead view stays believable for the full 60~s.
+
+% =====================================================================
+\section{Limitations}
+
+The work has five main limitations. (i) One robot, one task and one policy were used, and nothing here shows
+that the model would transfer to another task or scene. (ii) The model has no memory beyond the past
+four frames (0.27~s), so an object that leaves the view or is hidden by a gripper is forgotten, consistent with
+pieces vanishing during handovers. (iii) The wrist views are generated only at $128\times176$ pixels, and the
+tokenizer alone already costs the policy noticeably. (iv) The whole approach is not yet developed enough for a
+dream to rank policies with a significant difference, as X-VLA checkpoints from 20k to 120k steps gave between
+3 and 5 successes out of 30, and $\pi_{0.5}$, SmolVLA and the other capstone policies were not tested at all.
+(v) The evaluation itself is limited, because the redrawn board makes
+placements hard to see, the number of trials is small and the policy's sampling was not seeded.
+
+% =====================================================================
+\section{Discussion and Conclusion}
+
+With ten hours of data and one GPU, a model trained from scratch learns the arm dynamics very well and can host
+a real VLA policy for a minute, so the Ctrl-World recipe partly works at this small scale. I did not expect the
+policy to pick up a piece and hand it over at all, so I came away impressed, and I am genuinely excited to see
+where this direction goes.
+
+\textbf{Objects, not arms, are the hard part}, which matches the hypothesis, because the arms are large and
+fully determined by the actions, whereas the piece is only a few latent cells wide and has to survive contact
+and a handover with no memory of where it went. I think this is where Ctrl-World's memory mechanism and
+pretrained video backbone make the biggest difference. Image metrics can also mislead, since the camera with the
+worst LPIPS mattered least to the policy, so measuring what the policy does with the images was more useful.
+
+The policy does retry a missed grasp (4 of the 13 picks come after a miss), but once the arms have come to
+rest it almost never starts again, even though the overhead view stays usable. A likely reason is that nothing
+in a four-frame window tells the policy that the task is unfinished.
+
+Only X-VLA was tested here, because of the limited time. The $\pi_0$-family policies use different
+configurations of inputs and outputs that this world model was not trained for, so they were left to future
+work, which is possible, just out of the scope of this project. Overall, the model is useful for seeing how a
+policy behaves, but not yet for measuring how good it is. The cheapest next step is to seed X-VLA's sampling so
+that repeated dreams are comparable, and on the model side a higher wrist resolution and a longer or sparser
+context target the two main failures directly. Further on, the same starts can be run on the robot and in the
+dream, and all the previously trained policies, such as $\pi_{0.5}$ and SmolVLA, as well as newly trained ones
+such as VLA-JEPA, can be tested in the dream (a first connection is shown in the Appendix,
+Fig.~\ref{fig:vlajepa}).
+
+% =====================================================================
+\section*{Use of AI Tools}
+AI tools were used to help draft and edit the text and figures of this report, to set up the experiments and
+the data handling for them, and to write a good amount of the training code base. The model architecture was
+written by me, and so were the pipeline and the testing. I was there every step of the way, and I take full
+responsibility for my work. None of it is AI generated, but it is definitely AI assisted.
+
+% Appendix figures: defined here (on the last body page) so that they float to the top of the appendix page.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{tokenizer.png}
+\caption{Choosing the tokenizer, tested on 12 frames before the model was built. (a) PSNR of the board region
+of the overhead view after encoding and decoding, against the latent numbers per frame (latent cells $\times$
+channels), for each tokenizer at each tested resolution. The ring marks Cosmos CI8x8 at $160\times320$ pixels
+(latent $20\times40$); the final model uses $176\times320$ ($22\times40$). (b) The same board crop before and
+after encoding, from a held-out X-VLA recording and a teleoperation episode. The 4-channel SD VAE smears the
+thin red X, while Cosmos CI8x8 keeps it.}
+\label{fig:tokenizer}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{vlajepa.png}
+\caption{VLA-JEPA connected to the dream, a check made after the main results. The policy has its pretrained
+backbone and an untrained action head, and drives a 96-step (6.4\,s) closed-loop dream from the start of
+held-out episode 1266; each column shows the overhead view above the two wrist views. Its actions are not
+meaningful and the dream breaks up within about a second, so this is not a working policy and no result is
+claimed.}
+\label{fig:vlajepa}
+\end{figure*}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_report}
+
+% =====================================================================
+\appendices
+\section{Additional figures}
+Fig.~\ref{fig:tokenizer} shows the tokenizer test mentioned in Section~\ref{sec:wm}. It was run before the
+model was built, with the overhead view at $160\times320$ pixels, whereas the model later used
+$176\times320$. Fig.~\ref{fig:vlajepa} comes from a check made after the main results, in which VLA-JEPA,
+with its pretrained backbone and an action head not yet trained for this robot, was connected to the dream in
+place of X-VLA. Its actions carry no meaning and the dream breaks up within about a second, so no result is
+claimed; it only shows that a second policy can be plugged into Dream Arena.
+
+\end{document}

@@ -1,0 +1,7 @@
+% White-background variant of the Dream Arena report.
+% Same text as main.tex; only the figures change (figures_white/, built by: python make_figures.py --theme white).
+% Build: latexmk -pdf -outdir=build_white Dream_Arena_Report_White.tex
+\AddToHook{package/graphicx/after}{%
+  \let\origgraphicspath\graphicspath
+  \renewcommand{\graphicspath}[1]{\origgraphicspath{{figures_white/}{figures/}}}}
+\input{main.tex}
