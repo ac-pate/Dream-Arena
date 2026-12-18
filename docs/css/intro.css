@@ -1,17 +1,12 @@
-/* First load: the whole page resolves from noise (js/intro.js).
-   html.di-on is set by the inline script in <head> before first paint, so the first frame is already
-   noise; this cover stays until intro.js puts its canvas up, and the head script drops it after 3 s
-   if intro.js never runs. Without JS the class is never set (and <noscript> hides the cover anyway). */
-html.di-on::after {
-  content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
-  background: #46433E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='120'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='1.25 0 0 0 -.33 0 1.25 0 0 -.345 0 0 1.25 0 -.36 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='192' height='120' filter='url(%23n)'/%3E%3C/svg%3E") center / cover no-repeat;
-}
+/* First load: the content forms out of noise like a diffusion sample (js/intro.js).
+   html.di-on is set by the inline script in <head> before first paint and only makes the content transparent;
+   the page background is never covered or filtered. intro.js removes the class in the same task in which it
+   puts the noise filters on the blocks in the first viewport; the head script removes it after 3 s if intro.js
+   never runs, and without JS the class is never set (the <noscript> rule is a second guard). */
+html.di-on .nav-inner, html.di-on main { opacity: 0; }
 
-/* the noise canvas, low resolution and scaled up to the viewport */
-.di-noise {
-  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483647;
-  display: block; pointer-events: none;
-}
-
-/* the page under the noise: blurred while it comes through, in a few discrete steps */
-html.di-blur .nav, html.di-blur main { filter: blur(var(--di-blur, 0px)); will-change: filter; }
+/* each block in the first viewport: an SVG filter makes noise confined to the block's own glyphs or box and
+   mixes it with the block's own pixels (near white grain for text, colour noise for the video box) */
+.di-t { filter: url(#di-t); }
+.di-v { filter: url(#di-v); }
+/* fallback without SVG filters, or when they turn out too slow: intro.js steps an inline blur and opacity */

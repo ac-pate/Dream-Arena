@@ -22,9 +22,9 @@
 <link rel="stylesheet" href="css/figures.css">
 <link rel="stylesheet" href="css/arch.css">
 <link rel="stylesheet" href="css/intro.css">
-<script>/* first load starts covered in noise (css/intro.css) until js/intro.js resolves it; never longer than 3 s */
+<script>/* first load: content stays transparent (background untouched) until js/intro.js forms it out of noise; never longer than 3 s */
 (function(){try{var d=document.documentElement;if(location.hash||document.visibilityState==="hidden"||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;d.classList.add("di-on");setTimeout(function(){if(!window.__diRun)d.classList.remove("di-on")},3000)}catch(e){}})();</script>
-<noscript><style>html.di-on::after{display:none!important}</style></noscript>
+<noscript><style>html.di-on .nav-inner,html.di-on main{opacity:1!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
