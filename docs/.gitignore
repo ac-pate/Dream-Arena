@@ -1,0 +1,9 @@
+# local test pages for the figure animations; not part of the published site
+tools/*.html
+tools/__pycache__/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
