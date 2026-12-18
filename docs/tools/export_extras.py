@@ -38,7 +38,6 @@ from export_charts import postprocess, ease_inv
 SWEEP = 1150
 STAGGER = 150
 PNG_DPI = 300
-BASE = "#B9B2A3"     # neutral tone for baselines (dream error is amber, the project's dream colour)
 
 
 def adopt_report_theme():
@@ -193,13 +192,13 @@ def e08_site():
             ax = fig.add_axes([x0 / Wp, (ya1 - AXH) / Hp, AXW / Wp, AXH / Hp])
             T.style_ax(ax)
             segs = [np.column_stack([t, x]) for x in X]
-            ax.add_collection(LineCollection(segs, colors=T.AMBER, linewidths=0.35, alpha=0.16, capstyle="round",
+            ax.add_collection(LineCollection(segs, colors=T.TEAL, linewidths=0.35, alpha=0.22, capstyle="round",
                                              joinstyle="round", zorder=1.5), autolim=False)
             mx, mb = np.nanmedian(X, 0), np.nanmedian(B, 0)
-            ax.fill_between(t, np.nanpercentile(B, 25, 0), np.nanpercentile(B, 75, 0), color=BASE, alpha=0.10,
+            ax.fill_between(t, np.nanpercentile(B, 25, 0), np.nanpercentile(B, 75, 0), color=T.AMBER, alpha=0.12,
                             lw=0)
-            ax.plot(t, mb, color=BASE, lw=1.0, ls=(0, (3, 1.5)))
-            ax.plot(t, mx, color=T.AMBER, lw=1.5)
+            ax.plot(t, mb, color=T.AMBER, lw=1.0, ls=(0, (3, 1.5)))
+            ax.plot(t, mx, color=T.TEAL, lw=1.5)
             n = np.sum(~np.isnan(X[:, 4]))
             k5 = int(np.nansum(X[:, 4] < B[:, 4]))
             ok20 = ~np.isnan(X[:, -1])
@@ -245,13 +244,13 @@ def replay_legend(fig, pt, xr, ymid):
         arts = []
         if key == "eps":
             for dy in (-1.6, 0.0, 1.6):
-                arts.append(Line2D([xs0, xs1], [ymid + dy + 0.3, ymid + dy - 0.3], transform=pt, color=T.AMBER,
+                arts.append(Line2D([xs0, xs1], [ymid + dy + 0.3, ymid + dy - 0.3], transform=pt, color=T.TEAL,
                                    lw=0.5, alpha=0.45, solid_capstyle="round"))
         elif key == "med":
-            arts.append(Line2D([xs0, xs1], [ymid, ymid], transform=pt, color=T.AMBER, lw=1.5, solid_capstyle="round"))
+            arts.append(Line2D([xs0, xs1], [ymid, ymid], transform=pt, color=T.TEAL, lw=1.5, solid_capstyle="round"))
         else:
-            arts.append(Rectangle((xs0, ymid - 2.6), SW, 5.2, transform=pt, fc=BASE, alpha=0.16, lw=0))
-            arts.append(Line2D([xs0, xs1], [ymid, ymid], transform=pt, color=BASE, lw=1.0, ls=(0, (3, 1.5))))
+            arts.append(Rectangle((xs0, ymid - 2.6), SW, 5.2, transform=pt, fc=T.AMBER, alpha=0.16, lw=0))
+            arts.append(Line2D([xs0, xs1], [ymid, ymid], transform=pt, color=T.AMBER, lw=1.0, ls=(0, (3, 1.5))))
         for a in arts:
             fig.add_artist(a)
         items.append((key, arts, t))
