@@ -260,3 +260,8 @@ body.lb-lock { overflow: hidden; }
   .lb.lb-pan .lb-close { position: fixed; z-index: 2; }
   .lb.lb-pan .lb-hint { display: block; position: fixed; left: 1rem; top: 1.15rem; z-index: 2; font-size: .75rem; color: var(--text2); }
 }
+
+/* title and task line above the first video */
+.btns + .intro { margin-top: 1.8rem; }
+.clip-title { font-size: 1.12rem; margin: 0 0 .35rem; }
+.clip-task { color: var(--text2); font-size: .95rem; line-height: 1.55; margin: 0 0 .8rem; }
