@@ -1,0 +1,22 @@
+# large raw outputs and local-only material (kept on disk, not in git)
+results/
+videos/
+code/
+extras/
+archive/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+build_white/
+
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
