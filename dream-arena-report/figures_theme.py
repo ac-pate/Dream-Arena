@@ -201,6 +201,10 @@ def card(ax, x, y, w, h, tab=None, sub=None, sub_items=None, z=0):
                 line(ax, [(xx, base + 2.2), (xx + 11, base + 2.2)], col, 1.0, ls=(0, (1.2, 1.6)), z=z + 3); xx += 14
             elif kind == "sq":
                 ax.add_patch(Rectangle((xx, base - 0.2), 5.0, 5.0, fc=col, ec="none", zorder=z + 3)); xx += 8
+            elif kind == "diamond":
+                cx_, cy_, r_ = xx + 3.0, base + 2.3, 3.0
+                ax.add_patch(Polygon([(cx_, cy_ + r_), (cx_ + r_, cy_), (cx_, cy_ - r_), (cx_ - r_, cy_)],
+                                     closed=True, fc=col, ec="none", zorder=z + 3)); xx += 9
             elif kind == "ring":
                 ring(ax, xx + 3.2, base + 2.2, 3.1, col, lw=1.1, halo=False); xx += 9.5
             elif kind == "box":

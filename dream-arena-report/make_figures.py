@@ -163,7 +163,7 @@ def fig_arch():
                 ax.add_patch(Rectangle((x0 + off, y0 + off), gw, gh, fc=C["panel2"], ec=C["edge2"], lw=0.4,
                                        zorder=3 + k * 0.1))
         lat_box[v] = (x0, y0, gw, gh)
-        TH.T(ax, x0 + gw / 2, y0 - 2.8, f"{ny}×{nx}", 6.4, C["muted"], ha="center", va="top", z=6)
+        TH.T(ax, x0 + gw / 2, y0 - 2.8, f"{nx}×{ny}", 6.4, C["muted"], ha="center", va="top", z=6)
         TH.arrow(ax, [(ex + 14.5, cy - 3), (x0 - 1.2, cy - 3)], head=3.0, lw=0.55)
     TH.T(ax, (gx0 + gx1) / 2, 101, "noised past", 6.4, C["gold"], ha="center", va="center", z=6,
          bbox=dict(fc=C["panel"], ec="none", pad=1.2))
@@ -402,12 +402,13 @@ def draw_marks(ax, boxes, marks):
         x, y, w, h = boxes[v]
         clip = Rectangle((x, y), w, h, transform=ax.transData)
         if kind == "box":
-            TH.outline(ax, x + 1.0, y + 1.0, w - 2.0, h - 2.0, "#000000", lw=2.8, r=1.4, z=7)
+            thin = len(m) > 3 and m[3]          # labelled boxes (Fig. compare): thin frame, tiny light tag
+            TH.outline(ax, x + 1.0, y + 1.0, w - 2.0, h - 2.0, "#000000", lw=1.8 if thin else 2.8, r=1.4, z=7)
             ax.patches[-1].set_alpha(0.45)
-            TH.outline(ax, x + 1.0, y + 1.0, w - 2.0, h - 2.0, col, lw=1.6, r=1.4, z=7.5)
-            if len(m) > 3 and m[3]:
-                TH.T(ax, x + 2.6, y + 2.6, m[3], 5.6, "#121212", "bold", va="bottom", z=8,
-                     bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.5", fc=col, ec="none"))
+            TH.outline(ax, x + 1.0, y + 1.0, w - 2.0, h - 2.0, col, lw=0.9 if thin else 1.6, r=1.4, z=7.5)
+            if thin:
+                TH.T(ax, x + 2.2, y + 2.1, m[3], 3.9, col, "regular", va="bottom", z=8,
+                     bbox=dict(boxstyle="round,pad=0.12,rounding_size=0.3", fc="#121212", ec="none", alpha=0.6))
             continue
         cx, cy = x + m[3] * w, y + h - m[4] * h
         if kind == "ring":
@@ -467,8 +468,8 @@ def fig_data():
     lab = dict(boxstyle="round,pad=0.25,rounding_size=0.4", fc="#121212", ec="none", alpha=0.78)
     for (xx, yy, t1) in ((x, yb, "Top"), (x + tw + 5, yb + wh + 5, "Left wrist"), (x + tw + 5, yb, "Right wrist")):
         TH.T(ax, xx + 3.2, yy + 3.4, TH.track(t1), 6.1, "#F3EEE2", "semibold", z=6, bbox=lab)
-    TH.T(ax, x + tw - 3, yb + th - 3.5, "176 × 320 px", 6.2, "#F3EEE2", ha="right", va="top", z=6, bbox=lab)
-    TH.T(ax, x + tw + 5 + ww - 3, yb + th - 3.5, "128 × 176 px", 6.2, "#F3EEE2", ha="right", va="top", z=6, bbox=lab)
+    TH.T(ax, x + tw - 3, yb + th - 3.5, "320 × 176 px", 6.2, "#F3EEE2", ha="right", va="top", z=6, bbox=lab)
+    TH.T(ax, x + tw + 5 + ww - 3, yb + th - 3.5, "176 × 128 px", 6.2, "#F3EEE2", ha="right", va="top", z=6, bbox=lab)
 
     # ---------------- C geometry first (fixed width), B takes the rest
     cwid = 78
@@ -505,7 +506,7 @@ def fig_data():
     order = [["TL", "TM", "TR"], ["ML", "MM", "MR"], ["BL", "BM", "BR"]]
     sq = collections.Counter(e["square"] for e in eps)
     cs = 19.5
-    block = 3 * cs + 6 + 15                         # board + gap + two note lines
+    block = 3 * cs                                  # board only, centred in the card
     gtop = ct - (th - block) / 2
     gx = cx0 + (cwid - 3 * cs) / 2; gy = gtop - 3 * cs
     vals = [sq[s_] for r in order for s_ in r]; lo, hi = min(vals), max(vals)
@@ -519,8 +520,6 @@ def fig_data():
     for k in (1, 2):
         TH.line(ax, [(gx + k * cs, gy), (gx + k * cs, gy + 3 * cs)], C["cream2"], 1.0, z=5)
         TH.line(ax, [(gx, gy + k * cs), (gx + 3 * cs, gy + k * cs)], C["cream2"], 1.0, z=5)
-    TH.T(ax, cx0 + cwid / 2, gy - 6, f"{sq[None]} with no single", 6.2, C["muted"], ha="center", va="top", z=6)
-    TH.T(ax, cx0 + cwid / 2, gy - 13.5, "target square", 6.2, C["muted"], ha="center", va="top", z=6)
     TH.save(fig, OUT[TH.THEME], "data")
 
 
@@ -753,27 +752,62 @@ def fig_failures():
 
 
 # ================================================================ Figure: replay frames
+def place_side(ax, im, row, x, y, th, g=1.6, r=1.8):
+    """Large top view with the two wrist views stacked to its right, lower-left at (x, y), height th (points).
+    Returns view boxes and the right edge."""
+    tw = th * 320 / 176
+    wh = (th - g) / 2; ww = wh * 242 / 176
+    boxes = {"top": (x, y, tw, th), "lw": (x + tw + g, y + wh + g, ww, wh), "rw": (x + tw + g, y, ww, wh)}
+    for v, (bx, by, bw, bh) in boxes.items():
+        TH.img(ax, crop(im, row, {"top": "top", "lw": "left", "rw": "right"}[v]), bx, by, w=bw, edge=C["cream2"],
+               lw=0.45, r=r)
+    return boxes, x + tw + g + ww
+
+
+def side_w(th, g=1.6):
+    return th * 320 / 176 + g + (th - g) / 2 * 242 / 176
+
+
+# Validation replay eid 1231 (red X), columns are task stages picked by looking at the real video.
+# step -> (stage, real marks, dream marks); marks use draw_marks fractions of each view.
+REPLAY_STAGES = [(15, "Start", [], []),
+                 (111, "Pick", [("lw", "ring", "teal", 0.39, 0.42, 0.21)],
+                  [("lw", "ring", "flag", 0.42, 0.40, 0.21)]),
+                 (163, "Handover", [("lw", "ring", "teal", 0.32, 0.43, 0.15)],
+                  [("lw", "ring", "flag", 0.32, 0.43, 0.15)]),
+                 (276, "Place", [("rw", "ring", "teal", 0.62, 0.22, 0.20)],
+                  [("rw", "ring", "flag", 0.62, 0.22, 0.20)])]
+
+
 def fig_replay_frames():
-    mp4 = RES / "final" / "replay_val" / "eid24.mp4"
-    times = [1, 5, 10, 19]
-    W = 7.0; Wp = W * 72; gi = 1.6; gg = 8.0; bp = 3.0
+    mp4 = RES / "final" / "replay_val" / "eid1231.mp4"
+    W = 7.0; Wp = W * 72; gg = 5.0; bp = 3.0
     x_l = M + TH.PAD; x_r = Wp - M - TH.PAD
     bx0 = x_l + 12
-    k = (320 + 242 + 242) / 176
-    h = (x_r - bx0 - 2 * bp - 3 * gg - 4 * 2 * gi) / 4 / k
-    bh = h + 2 * bp
-    CH = TH.TAB + TH.GAP + 11 + bh + 5 + bh + TH.PAD
+    n = len(REPLAY_STAGES)
+    cw = (x_r - bx0 - 2 * bp - (n - 1) * gg) / n
+    th = 40.0
+    while side_w(th + 0.05) <= cw:
+        th += 0.05
+    gg = (x_r - bx0 - 2 * bp - n * side_w(th)) / (n - 1)
+    bh = th + 2 * bp
+    CH = TH.TAB + TH.GAP + 12.9 + 11 + bh + 5 + bh + TH.PAD
     fig, ax = TH.canvas(W, (CH + 2 * M) / 72)
-    ct = TH.card(ax, M, M, Wp - 2 * M, CH, tab="Validation replay with the recorded actions: top, left wrist, right wrist")
+    ct = TH.card(ax, M, M, Wp - 2 * M, CH, tab="Validation replay with the recorded actions, by task stage",
+                 sub_items=[("piece in the real video", C["teal"], "ring"),
+                            ("same spot in the dream: piece smeared or missing", C["flag"], "ring")])
     hb = ct - 6.0
     y_real = hb - 5 - bh; y_dream = y_real - 5 - bh
     rowbox(ax, bx0, y_real, x_r - bx0, bh, C["blue"]); rowbox(ax, bx0, y_dream, x_r - bx0, bh, C["amber"])
     x = bx0 + bp
-    for t in times:
-        im = frame(mp4, t)
-        _, xe = place_triple(ax, im, "real", x, y_real + bp, h, gi)
-        place_triple(ax, im, "dream", x, y_dream + bp, h, gi)
-        TH.T(ax, x + 0.5, hb, f"{t} s", 7.4, C["cream"], "bold", z=6)
+    for j, (step, stage, mr, md) in enumerate(REPLAY_STAGES):
+        im = step_frame(mp4, step)
+        b1, xe = place_side(ax, im, "real", x, y_real + bp, th)
+        b2, _ = place_side(ax, im, "dream", x, y_dream + bp, th)
+        draw_marks(ax, b1, [(m[0], m[1], C[m[2]], *m[3:]) for m in mr])
+        draw_marks(ax, b2, [(m[0], m[1], C[m[2]], *m[3:]) for m in md])
+        TH.T(ax, x + 0.5, hb, str(j + 1), 7.4, C["muted"], "bold", z=6)
+        TH.name(ax, x + 7.5, hb, stage, f"{step / 15:.1f} s", size=7.4)
         x = xe + gg
     rowlabel(ax, x_l + 4, y_real + bh / 2, "Real", C["blue"])
     rowlabel(ax, x_l + 4, y_dream + bh / 2, "Dream", C["amber"])
@@ -808,6 +842,10 @@ TOK_NAMES = {"Cosmos-0.1-Tokenizer-CI8x8": "Cosmos CI8x8", "vae-kl-f8-d16": "KL-
 TOK_LABEL_Y = {"Cosmos-0.1-Tokenizer-CI8x8": 35.0, "vae-kl-f8-d16": 33.8, "Wan2.1-T2V-1.3B-Diffusers": 32.6,
                "dc-ae-f32c32-sana-1.1-diffusers": 31.4, "taef1": 30.2, "Cosmos-0.1-Tokenizer-CI16x16": 29.0,
                "sd-vae-ft-mse": 28.69, "sdxl-vae-fp16-fix": 28.45, "taesd": 23.76, "taesdxl": 21.95}
+# one palette colour per tokenizer family (marker shape still gives the channel count); gold is the chosen one
+TOK_COL = {"Cosmos-0.1-Tokenizer-CI8x8": "gold", "Cosmos-0.1-Tokenizer-CI16x16": "amber", "vae-kl-f8-d16": "blue",
+           "Wan2.1-T2V-1.3B-Diffusers": "pink", "dc-ae-f32c32-sana-1.1-diffusers": "val", "taef1": "teal",
+           "taesd": "teal", "taesdxl": "teal", "sd-vae-ft-mse": "lavender", "sdxl-vae-fp16-fix": "lavender"}
 
 
 def _gate_spans(g, axis):
@@ -835,7 +873,8 @@ def fig_tokenizer():
     wa = 255; wb = Wp - 2 * M - TH.GUTTER - wa
     # ---- a: board PSNR against latent size
     ct = TH.card(ax, M, M, wa, CH, tab="a · Board PSNR of the overhead view",
-                 sub_items=[("4 ch", C["cream2"], "ring"), ("16 ch", C["cream2"], "sq"), ("chosen", C["gold"], "ring")])
+                 sub_items=[("4 ch", C["cream2"], "ring"), ("16 ch", C["cream2"], "sq"), ("32 ch", C["cream2"], "diamond"),
+                            ("chosen", C["gold"], "ring")])
     a = TH.plot_axes(fig, M + TH.PAD + 22, M + TH.PAD + 19, M + wa - TH.PAD - 62, ct - 3)
     TH.style_ax(a, grid_y=True, grid_x=False)
     a.set_xscale("log"); a.set_xlim(2.8, 21); a.set_ylim(21, 35)
@@ -843,8 +882,8 @@ def fig_tokenizer():
         p.sort()
         xs = [q[0] for q in p]; ys = [q[1] for q in p]; ch = p[0][2]
         chosen = tok == "Cosmos-0.1-Tokenizer-CI8x8"
-        col = C["gold"] if chosen else C["cream2"]
-        a.plot(xs, ys, color=col, lw=1.2 if chosen else 0.6, alpha=1 if chosen else 0.6, zorder=3 if chosen else 2)
+        col = C[TOK_COL[tok]]
+        a.plot(xs, ys, color=col, lw=1.2 if chosen else 0.75, alpha=1 if chosen else 0.85, zorder=3 if chosen else 2)
         if ch == 4:
             a.scatter(xs, ys, s=11, facecolor=C["panel"], edgecolor=col, lw=0.8, zorder=4)
         else:
@@ -853,15 +892,15 @@ def fig_tokenizer():
         ly = TOK_LABEL_Y[tok]; lab = TOK_NAMES[tok] + (", 32 ch" if ch == 32 else "")
         if xs[-1] > 12:                                  # right-hand cluster: labels in a column beyond the axes
             a.plot([xs[-1] * 1.03, 21.6, 22.6], [ys[-1], ys[-1], ly], color=col, lw=0.45, alpha=0.8, clip_on=False)
-            a.text(23.2, ly, lab, color=C["cream"] if chosen else C["cream2"], fontsize=6.3, va="center",
+            a.text(23.2, ly, lab, color=col, fontsize=6.3, va="center",
                    fontweight="semibold" if chosen else "regular", clip_on=False)
         elif tok == "sdxl-vae-fp16-fix":                 # above its point, clear of the SD VAE line
-            a.text(xs[-1], ly, lab, color=C["cream2"], fontsize=6.3, va="center", ha="center")
+            a.text(xs[-1], ly, lab, color=col, fontsize=6.3, va="center", ha="center")
         else:
-            a.text(xs[-1] * 1.07, ly, lab, color=C["cream2"], fontsize=6.3, va="center")
+            a.text(xs[-1] * 1.07, ly, lab, color=col, fontsize=6.3, va="center")
     cos = [q for q in pts["Cosmos-0.1-Tokenizer-CI8x8"] if q[3] == "160x320"][0]
     a.scatter([cos[0]], [cos[1]], s=58, facecolor="none", edgecolor=C["gold"], lw=1.0, zorder=5)
-    a.text(cos[0] * 0.97, cos[1] + 0.75, "used: 20 × 40 latent", color=C["gold"], fontsize=6.2, ha="right",
+    a.text(cos[0] * 0.97, cos[1] + 0.75, "tested: 40 × 20 latent", color=C["gold"], fontsize=6.2, ha="right",
            va="bottom")
     a.set_xticks([4, 8, 16]); a.set_xticklabels(["4k", "8k", "16k"])
     a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
@@ -881,7 +920,7 @@ def fig_tokenizer():
     hb = ct - 6.0
     for k, (ci, nm, sub) in enumerate(pick):
         x = x_l + k * (cw + gc)
-        TH.name(ax, x + 0.5, hb, nm, sub, size=7.2, color=C["gold"] if k == 1 else None)
+        TH.name(ax, x + 0.5, hb, nm, sub, size=7.2, color={1: C["gold"], 2: C["lavender"]}.get(k))
         for i, (ri, rl, rc) in enumerate(rws):
             (a0, b0), (y0, y1) = cols[ci], rows[ri]
             yb = hb - 5 - chh - i * (chh + gr)
